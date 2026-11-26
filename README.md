@@ -17,6 +17,12 @@ Projeto em grupo · Algoritmos e Estruturas de Dados · ago.–nov. 2026
 
 `C++` `Estruturas de dados` · [Repositório](https://github.com/arthurlima1407/ProjComp)
 
+#### 🧮 Calculadora de Cálculo 1 e 2 · concluído
+Calculadora de terminal com **parser de expressões próprio** (algoritmo Shunting-yard), derivação e integração simbólicas, séries de Taylor, testes de convergência, pontos críticos e métodos numéricos (Newton-Raphson, Simpson, Euler).
+Projeto final de Computação para Engenharia · jun. 2026 · revisado e publicado em nov. 2026
+
+`C++` `Métodos numéricos` · [Repositório](https://github.com/arthurlima1407/Calculadora-de-C1-C2)
+
 ---
 
 ### 🛠️ Tecnologias
