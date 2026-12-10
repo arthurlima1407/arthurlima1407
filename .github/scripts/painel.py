@@ -89,8 +89,9 @@ def alt():
 
 def desktop(c):
     tot, total, pct = resumo()
-    w, col, gap, esc = 880, 80, 11, 6
+    w, gap, esc = 880, 11, 6
     sems = DADOS["semestres"]
+    col = (w - 56 - gap * (len(sems) - 1)) / len(sems)  # as colunas dividem a largura, com qualquer nº de semestres
     alto = max(sum(d["creditos"] for d in s["disciplinas"]) * esc + 3 * (len(s["disciplinas"]) - 1) for s in sems)
     y0 = 128
     h = y0 + 30 + alto + 34 + 46
