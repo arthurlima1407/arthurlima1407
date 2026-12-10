@@ -1,0 +1,83 @@
+# Painel de estudos: Engenharia de Redes de Comunicação (UnB).
+# Fonte: fluxo do curso no sistema da UnB, enviado por Arthur em 10/12/2026.
+#
+# Para atualizar, mude o "status" das disciplinas e a data em "atualizado".
+# O workflow painel-estudos.yml regenera o painel e o README sozinho.
+#
+# status:
+#   concluida   aprovado
+#   cursando    matriculado no semestre atual
+#   disponivel  pode ser cursada (pré-requisitos cumpridos)
+#   bloqueada   ainda depende de pré-requisitos
+
+curso: Engenharia de Redes de Comunicação
+curso_en: Network Engineering
+universidade: UnB
+atualizado: 2026-12-10
+
+semestres:
+  - numero: 1
+    disciplinas:
+      - {codigo: MAT0025, nome: Cálculo 1, en: Calculus 1, creditos: 6, status: concluida}
+      - {codigo: ENE0334, nome: Computação para Engenharia, en: Computing for Engineering, creditos: 4, status: concluida}
+      - {codigo: IFD0171, nome: Física 1, en: Physics 1, creditos: 4, status: concluida}
+      - {codigo: ECL0014, nome: Ciências do Ambiente, en: Environmental Sciences, creditos: 2, status: concluida}
+      - {codigo: IFD0173, nome: Física 1 Experimental, en: Physics 1 Lab, creditos: 2, status: concluida}
+      - {codigo: ENE0454, nome: Introdução à Engenharia de Redes de Comunicação, en: Introduction to Network Engineering, creditos: 2, status: concluida}
+  - numero: 2
+    disciplinas:
+      - {codigo: EST0023, nome: Probabilidade e Estatística, en: Probability and Statistics, creditos: 4, status: concluida}
+      - {codigo: MAT0026, nome: Cálculo 2, en: Calculus 2, creditos: 6, status: concluida}
+      - {codigo: ENE0039, nome: Sistemas Digitais, en: Digital Systems, creditos: 4, status: cursando}
+      - {codigo: ENE0040, nome: Laboratório de Sistemas Digitais, en: Digital Systems Lab, creditos: 2, status: concluida}
+      - {codigo: IFD0175, nome: Física 2, en: Physics 2, creditos: 4, status: concluida}
+      - {codigo: ENE0013, nome: Algoritmos e Estrutura de Dados, en: Algorithms and Data Structures, creditos: 4, status: concluida}
+      - {codigo: DSC0172, nome: Vigilância Epidemiológica Participativa, en: Participatory Epidemiological Surveillance, creditos: 2, status: concluida, livre: true}
+      - {codigo: MAT0373, nome: Monitoria em Cálculo 1, en: Teaching Assistant in Calculus 1, creditos: 2, status: concluida, livre: true}
+  - numero: 3
+    disciplinas:
+      - {codigo: MAT0027, nome: Cálculo 3, en: Calculus 3, creditos: 6, status: disponivel}
+      - {codigo: MAT0031, nome: Introdução à Álgebra Linear, en: Introduction to Linear Algebra, creditos: 4, status: disponivel}
+      - {codigo: ENE0274, nome: Fundamentos de Redes, en: Networking Fundamentals, creditos: 4, status: disponivel}
+      - {codigo: ENE0056, nome: Sistemas Microprocessados, en: Microprocessor Systems, creditos: 4, status: bloqueada}
+      - {codigo: ENE0440, nome: Laboratório de Sistemas Microprocessados, en: Microprocessor Systems Lab, creditos: 2, status: bloqueada}
+      - {codigo: ENE0450, nome: Projeto Integrador de Fundamentos, en: Fundamentals Capstone Project, creditos: 4, status: disponivel}
+  - numero: 4
+    disciplinas:
+      - {codigo: ENE0066, nome: Introdução aos Circuitos Elétricos, en: Introduction to Electric Circuits, creditos: 2, status: bloqueada}
+      - {codigo: ENE0067, nome: Sinais e Sistemas em Tempo Contínuo, en: Continuous-Time Signals and Systems, creditos: 4, status: bloqueada}
+      - {codigo: ENE0177, nome: Eletromagnetismo 1, en: Electromagnetism 1, creditos: 4, status: bloqueada}
+      - {codigo: IFD0177, nome: Física 2 Experimental, en: Physics 2 Lab, creditos: 4, status: disponivel}
+      - {codigo: ENE0015, nome: Fundamentos de Redes 2, en: Networking Fundamentals 2, creditos: 4, status: bloqueada}
+      - {codigo: ENE0091, nome: Sistemas Operacionais de Redes, en: Network Operating Systems, creditos: 4, status: bloqueada}
+      - {codigo: FTD0018, nome: Impactos Sociais da Tecnologia, en: Social Impacts of Technology, creditos: 2, status: disponivel}
+  - numero: 5
+    disciplinas:
+      - {codigo: ENE0304, nome: Circuitos Elétricos, en: Electric Circuits, creditos: 4, status: bloqueada}
+      - {codigo: ENE0282, nome: Laboratório de Circuitos Elétricos, en: Electric Circuits Lab, creditos: 2, status: bloqueada}
+      - {codigo: ENE0011, nome: Laboratório de Redes, en: Networking Lab, creditos: 2, status: bloqueada}
+      - {codigo: ENE0025, nome: Protocolos de Transporte e Roteamento, en: Transport and Routing Protocols, creditos: 4, status: bloqueada}
+      - {codigo: ENE0068, nome: Sinais e Sistemas em Tempo Discreto, en: Discrete-Time Signals and Systems, creditos: 4, status: bloqueada}
+  - numero: 6
+    disciplinas:
+      - {codigo: ENE0045, nome: Eletrônica, en: Electronics, creditos: 4, status: bloqueada}
+      - {codigo: ENE0046, nome: Laboratório de Eletrônica, en: Electronics Lab, creditos: 2, status: bloqueada}
+      - {codigo: ENE0295, nome: Laboratório de Princípios de Comunicação, en: Communication Principles Lab, creditos: 2, status: bloqueada}
+      - {codigo: ENE0306, nome: Princípios de Comunicação, en: Communication Principles, creditos: 4, status: bloqueada}
+      - {codigo: ENE0456, nome: Projeto Integrador em Redes de Comunicação, en: Network Engineering Capstone Project, creditos: 4, status: bloqueada}
+      - {codigo: FTD0019, nome: Atividade de Extensão 1, en: Community Outreach 1, creditos: 4, status: bloqueada}
+  - numero: 7
+    disciplinas:
+      - {codigo: ECO0019, nome: Introdução à Economia, en: Introduction to Economics, creditos: 4, status: disponivel}
+      - {codigo: ENE0352, nome: Redes Locais, en: Local Area Networks, creditos: 4, status: bloqueada}
+      - {codigo: ENE0017, nome: Avaliação de Desempenho de Redes e Sistemas, en: Network and System Performance Evaluation, creditos: 4, status: bloqueada}
+  - numero: 8
+    disciplinas:
+      - {codigo: FDD0155, nome: Noções de Direito, en: Introduction to Law, creditos: 4, status: disponivel}
+      - {codigo: ENE0016, nome: Gerência de Redes e Sistemas, en: Network and Systems Management, creditos: 4, status: bloqueada}
+      - {codigo: ENE0090, nome: Segurança de Redes, en: Network Security, creditos: 4, status: bloqueada}
+      - {codigo: FTD0020, nome: Atividade de Extensão 2, en: Community Outreach 2, creditos: 4, status: bloqueada}
+  - numero: 9
+    disciplinas:
+      - {codigo: ENE0358, nome: Projeto Final de Graduação 1, en: Capstone Thesis 1, creditos: 2, status: bloqueada}
+      - {codigo: ENE0453, nome: Estágio Supervisionado em Engenharia de Redes de Comunicação, en: Supervised Internship in Network Engineering, creditos: 11, status: disponivel}
