@@ -71,7 +71,9 @@ class Fonte:
         self.usados = {}
 
     def _glifo(self, ch):
-        nome = self.cmap.get(ord(ch)) or ".notdef"
+        nome = self.cmap.get(ord(ch))
+        if nome is None:
+            raise ValueError(f"A fonte {self.prefixo!r} não tem o caractere {ch!r}")
         if nome not in self.usados:
             pen = SVGPathPen(self.gs, ntos=fmt)
             # y para baixo, unidades da fonte
