@@ -109,11 +109,19 @@ def pct(x):
     return f"{x * 100:.1f}%".replace(".", ",")
 
 
+def cabe(fonte, texto, tam, largura):
+    """Diminui o tamanho da letra só o necessário para o texto caber na largura."""
+    return min(tam, tam * largura / fonte.largura(texto, tam))
+
+
 def tile(c, x, y, w, h, numero, rotulo_pt, rotulo_en, tam_num, tam_rot):
+    livre = w - 36  # 18 de margem de cada lado
     return (f'<rect x="{fmt(x)}" y="{fmt(y)}" width="{fmt(w)}" height="{fmt(h)}" rx="10" fill="{c["fundo"]}"/>'
-            + TITULO.texto(str(numero), x + 18, y + tam_num + 14, tam_num, c["texto"])
-            + TITULO.texto(rotulo_pt, x + 18, y + h - tam_rot * 2.2, tam_rot, c["texto-suave"])
-            + MONO.texto(rotulo_en, x + 18, y + h - tam_rot * .9, tam_rot * .85, c["texto-suave"]))
+            + TITULO.texto(str(numero), x + 18, y + tam_num + 14, cabe(TITULO, str(numero), tam_num, livre), c["texto"])
+            + TITULO.texto(rotulo_pt, x + 18, y + h - tam_rot * 2.2, cabe(TITULO, rotulo_pt, tam_rot, livre),
+                           c["texto-suave"])
+            + MONO.texto(rotulo_en, x + 18, y + h - tam_rot * .9, cabe(MONO, rotulo_en, tam_rot * .85, livre),
+                         c["texto-suave"]))
 
 
 def barra_linguagens(c, x, y, w, h, top, tam, colunas):
@@ -140,7 +148,7 @@ def metricas(d):
     dia = lambda n: "dia" if n == 1 else "dias"  # noqa: E731
     day = lambda n: "day" if n == 1 else "days"  # noqa: E731
     return [
-        (d["contribuicoes"], "contribuições no último ano", "contributions, last year"),
+        (d["contribuicoes"], "contribuições em 1 ano", "contributions, 1 year"),
         (f"{atual} {dia(atual)}", "sequência atual", f"current streak ({day(atual)})"),
         (f"{maior} {dia(maior)}", "maior sequência", f"longest streak ({day(maior)})"),
         (d["pull_requests"], "pull requests", "pull requests"),
