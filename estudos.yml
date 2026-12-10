@@ -81,3 +81,7 @@ semestres:
     disciplinas:
       - {codigo: ENE0358, nome: Projeto Final de Graduação 1, en: Capstone Thesis 1, creditos: 2, status: bloqueada}
       - {codigo: ENE0453, nome: Estágio Supervisionado em Engenharia de Redes de Comunicação, en: Supervised Internship in Network Engineering, creditos: 11, status: disponivel}
+  - numero: 10
+    disciplinas:
+      - {codigo: ENE0457, nome: Atividade de Extensão 3, en: Community Outreach 3, creditos: 2, status: bloqueada}
+      - {codigo: ENE0458, nome: Projeto Final de Graduação 2, en: Capstone Thesis 2, creditos: 7, status: bloqueada}
