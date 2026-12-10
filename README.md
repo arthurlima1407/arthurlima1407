@@ -106,12 +106,12 @@ Projeto final de Computação para Engenharia · jun. 2026 · revisado e publica
     <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-celular-escuro.svg">
     <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-celular-claro.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-desktop-escuro.svg">
-    <img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-desktop-claro.svg" width="100%" alt="Painel de estudos de Engenharia de Redes de Comunicação na UnB: 44 de 173 créditos concluídos (25%), 4 cursando, por semestre / Study dashboard: 44 of 173 credits done (25%)">
+    <img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-desktop-claro.svg" width="100%" alt="Painel de estudos de Engenharia de Redes de Comunicação na UnB: 44 de 182 créditos concluídos (24%), 4 cursando, por semestre / Study dashboard: 44 of 182 credits done (24%)">
   </picture>
 </p>
 
 <details>
-<summary><b>Disciplinas por semestre · Courses by semester</b> — 44/173 créditos (25%)</summary>
+<summary><b>Disciplinas por semestre · Courses by semester</b> — 44/182 créditos (24%)</summary>
 
 **1º semestre · Semester 1** · 20/20 créditos
 
@@ -186,6 +186,11 @@ Projeto final de Computação para Engenharia · jun. 2026 · revisado e publica
 
 - 🔒 Projeto Final de Graduação 1 <sub>`ENE0358` · 2 cr · bloqueada / locked · <em>Capstone Thesis 1</em></sub>
 - 🟢 Estágio Supervisionado em Engenharia de Redes de Comunicação <sub>`ENE0453` · 11 cr · disponível / available · <em>Supervised Internship in Network Engineering</em></sub>
+
+**10º semestre · Semester 10** · 0/9 créditos
+
+- 🔒 Atividade de Extensão 3 <sub>`ENE0457` · 2 cr · bloqueada / locked · <em>Community Outreach 3</em></sub>
+- 🔒 Projeto Final de Graduação 2 <sub>`ENE0458` · 7 cr · bloqueada / locked · <em>Capstone Thesis 2</em></sub>
 
 </details>
 
