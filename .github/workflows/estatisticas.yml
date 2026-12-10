@@ -1,0 +1,50 @@
+# Gera o painel de estatísticas (.github/scripts/estatisticas.py) nas cores do brand/tokens.json.
+# Só usa o GITHUB_TOKEN do próprio workflow: nenhum token pessoal.
+name: estatisticas
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # a cada 6 horas
+  workflow_dispatch:
+  # No PR que muda o próprio gerador, roda para conferir o resultado antes do merge.
+  pull_request:
+    paths:
+      - .github/workflows/estatisticas.yml
+      - .github/scripts/estatisticas.py
+      - brand/**
+
+permissions:
+  contents: write   # só para publicar no branch saida-estatisticas
+
+concurrency:
+  group: estatisticas
+  cancel-in-progress: true
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet -r .github/scripts/requirements.txt
+      - name: gera os SVGs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python .github/scripts/estatisticas.py --saida saida
+      # Publica só os SVGs num branch próprio (sem histórico), para não encher o main de commits.
+      - name: publica no branch saida-estatisticas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd saida
+          git init -q -b saida-estatisticas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "chore(saida-estatisticas): atualiza as imagens"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:saida-estatisticas

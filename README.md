@@ -30,6 +30,8 @@ Ainda estou explorando as áreas do curso, de redes e telecomunicações a desen
   <a href="#agora">Agora&nbsp;/&nbsp;Now</a> ·
   <a href="#projetos">Projetos&nbsp;/&nbsp;Projects</a> ·
   <a href="#tecnologias">Tecnologias&nbsp;/&nbsp;Tech&nbsp;stack</a> ·
+  <a href="#estudos">Estudos&nbsp;/&nbsp;Studies</a> ·
+  <a href="#estatisticas">Estatísticas&nbsp;/&nbsp;Stats</a> ·
   <a href="#contato">Contato&nbsp;/&nbsp;Contact</a>
 </p>
 
@@ -89,6 +91,131 @@ Projeto final de Computação para Engenharia · jun. 2026 · revisado e publica
 <p align="center"><b>Aprendendo · Learning</b></p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/tecnologias/aprendendo-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/tecnologias/aprendendo-claro.svg" alt="Aprendendo / Learning: C, Linux"></picture>
+</p>
+
+---
+
+<a id="estudos"></a>
+### 🎓 Painel de estudos · Study dashboard
+
+<!-- ESTUDOS:INICIO -->
+<!-- Gerado por .github/scripts/painel.py a partir do estudos.yml. Não edite aqui: edite o estudos.yml. -->
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-celular-escuro.svg">
+    <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-celular-claro.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-desktop-escuro.svg">
+    <img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-desktop-claro.svg" width="100%" alt="Painel de estudos de Engenharia de Redes de Comunicação na UnB: 44 de 173 créditos concluídos (25%), 4 cursando, por semestre / Study dashboard: 44 of 173 credits done (25%)">
+  </picture>
+</p>
+
+<details>
+<summary><b>Disciplinas por semestre · Courses by semester</b> — 44/173 créditos (25%)</summary>
+
+**1º semestre · Semester 1** · 20/20 créditos
+
+- ✅ Cálculo 1 <sub>`MAT0025` · 6 cr · concluída / done · <em>Calculus 1</em></sub>
+- ✅ Computação para Engenharia <sub>`ENE0334` · 4 cr · concluída / done · <em>Computing for Engineering</em></sub>
+- ✅ Física 1 <sub>`IFD0171` · 4 cr · concluída / done · <em>Physics 1</em></sub>
+- ✅ Ciências do Ambiente <sub>`ECL0014` · 2 cr · concluída / done · <em>Environmental Sciences</em></sub>
+- ✅ Física 1 Experimental <sub>`IFD0173` · 2 cr · concluída / done · <em>Physics 1 Lab</em></sub>
+- ✅ Introdução à Engenharia de Redes de Comunicação <sub>`ENE0454` · 2 cr · concluída / done · <em>Introduction to Network Engineering</em></sub>
+
+**2º semestre · Semester 2** · 24/28 créditos
+
+- ✅ Probabilidade e Estatística <sub>`EST0023` · 4 cr · concluída / done · <em>Probability and Statistics</em></sub>
+- ✅ Cálculo 2 <sub>`MAT0026` · 6 cr · concluída / done · <em>Calculus 2</em></sub>
+- 🔄 Sistemas Digitais <sub>`ENE0039` · 4 cr · cursando / in progress · <em>Digital Systems</em></sub>
+- ✅ Laboratório de Sistemas Digitais <sub>`ENE0040` · 2 cr · concluída / done · <em>Digital Systems Lab</em></sub>
+- ✅ Física 2 <sub>`IFD0175` · 4 cr · concluída / done · <em>Physics 2</em></sub>
+- ✅ Algoritmos e Estrutura de Dados <sub>`ENE0013` · 4 cr · concluída / done · <em>Algorithms and Data Structures</em></sub>
+- ✅ Vigilância Epidemiológica Participativa <sub>`DSC0172` · 2 cr · concluída / done · módulo livre · <em>Participatory Epidemiological Surveillance</em></sub>
+- ✅ Monitoria em Cálculo 1 <sub>`MAT0373` · 2 cr · concluída / done · módulo livre · <em>Teaching Assistant in Calculus 1</em></sub>
+
+**3º semestre · Semester 3** · 0/24 créditos
+
+- 🟢 Cálculo 3 <sub>`MAT0027` · 6 cr · disponível / available · <em>Calculus 3</em></sub>
+- 🟢 Introdução à Álgebra Linear <sub>`MAT0031` · 4 cr · disponível / available · <em>Introduction to Linear Algebra</em></sub>
+- 🟢 Fundamentos de Redes <sub>`ENE0274` · 4 cr · disponível / available · <em>Networking Fundamentals</em></sub>
+- 🔒 Sistemas Microprocessados <sub>`ENE0056` · 4 cr · bloqueada / locked · <em>Microprocessor Systems</em></sub>
+- 🔒 Laboratório de Sistemas Microprocessados <sub>`ENE0440` · 2 cr · bloqueada / locked · <em>Microprocessor Systems Lab</em></sub>
+- 🟢 Projeto Integrador de Fundamentos <sub>`ENE0450` · 4 cr · disponível / available · <em>Fundamentals Capstone Project</em></sub>
+
+**4º semestre · Semester 4** · 0/24 créditos
+
+- 🔒 Introdução aos Circuitos Elétricos <sub>`ENE0066` · 2 cr · bloqueada / locked · <em>Introduction to Electric Circuits</em></sub>
+- 🔒 Sinais e Sistemas em Tempo Contínuo <sub>`ENE0067` · 4 cr · bloqueada / locked · <em>Continuous-Time Signals and Systems</em></sub>
+- 🔒 Eletromagnetismo 1 <sub>`ENE0177` · 4 cr · bloqueada / locked · <em>Electromagnetism 1</em></sub>
+- 🟢 Física 2 Experimental <sub>`IFD0177` · 4 cr · disponível / available · <em>Physics 2 Lab</em></sub>
+- 🔒 Fundamentos de Redes 2 <sub>`ENE0015` · 4 cr · bloqueada / locked · <em>Networking Fundamentals 2</em></sub>
+- 🔒 Sistemas Operacionais de Redes <sub>`ENE0091` · 4 cr · bloqueada / locked · <em>Network Operating Systems</em></sub>
+- 🟢 Impactos Sociais da Tecnologia <sub>`FTD0018` · 2 cr · disponível / available · <em>Social Impacts of Technology</em></sub>
+
+**5º semestre · Semester 5** · 0/16 créditos
+
+- 🔒 Circuitos Elétricos <sub>`ENE0304` · 4 cr · bloqueada / locked · <em>Electric Circuits</em></sub>
+- 🔒 Laboratório de Circuitos Elétricos <sub>`ENE0282` · 2 cr · bloqueada / locked · <em>Electric Circuits Lab</em></sub>
+- 🔒 Laboratório de Redes <sub>`ENE0011` · 2 cr · bloqueada / locked · <em>Networking Lab</em></sub>
+- 🔒 Protocolos de Transporte e Roteamento <sub>`ENE0025` · 4 cr · bloqueada / locked · <em>Transport and Routing Protocols</em></sub>
+- 🔒 Sinais e Sistemas em Tempo Discreto <sub>`ENE0068` · 4 cr · bloqueada / locked · <em>Discrete-Time Signals and Systems</em></sub>
+
+**6º semestre · Semester 6** · 0/20 créditos
+
+- 🔒 Eletrônica <sub>`ENE0045` · 4 cr · bloqueada / locked · <em>Electronics</em></sub>
+- 🔒 Laboratório de Eletrônica <sub>`ENE0046` · 2 cr · bloqueada / locked · <em>Electronics Lab</em></sub>
+- 🔒 Laboratório de Princípios de Comunicação <sub>`ENE0295` · 2 cr · bloqueada / locked · <em>Communication Principles Lab</em></sub>
+- 🔒 Princípios de Comunicação <sub>`ENE0306` · 4 cr · bloqueada / locked · <em>Communication Principles</em></sub>
+- 🔒 Projeto Integrador em Redes de Comunicação <sub>`ENE0456` · 4 cr · bloqueada / locked · <em>Network Engineering Capstone Project</em></sub>
+- 🔒 Atividade de Extensão 1 <sub>`FTD0019` · 4 cr · bloqueada / locked · <em>Community Outreach 1</em></sub>
+
+**7º semestre · Semester 7** · 0/12 créditos
+
+- 🟢 Introdução à Economia <sub>`ECO0019` · 4 cr · disponível / available · <em>Introduction to Economics</em></sub>
+- 🔒 Redes Locais <sub>`ENE0352` · 4 cr · bloqueada / locked · <em>Local Area Networks</em></sub>
+- 🔒 Avaliação de Desempenho de Redes e Sistemas <sub>`ENE0017` · 4 cr · bloqueada / locked · <em>Network and System Performance Evaluation</em></sub>
+
+**8º semestre · Semester 8** · 0/16 créditos
+
+- 🟢 Noções de Direito <sub>`FDD0155` · 4 cr · disponível / available · <em>Introduction to Law</em></sub>
+- 🔒 Gerência de Redes e Sistemas <sub>`ENE0016` · 4 cr · bloqueada / locked · <em>Network and Systems Management</em></sub>
+- 🔒 Segurança de Redes <sub>`ENE0090` · 4 cr · bloqueada / locked · <em>Network Security</em></sub>
+- 🔒 Atividade de Extensão 2 <sub>`FTD0020` · 4 cr · bloqueada / locked · <em>Community Outreach 2</em></sub>
+
+**9º semestre · Semester 9** · 0/13 créditos
+
+- 🔒 Projeto Final de Graduação 1 <sub>`ENE0358` · 2 cr · bloqueada / locked · <em>Capstone Thesis 1</em></sub>
+- 🟢 Estágio Supervisionado em Engenharia de Redes de Comunicação <sub>`ENE0453` · 11 cr · disponível / available · <em>Supervised Internship in Network Engineering</em></sub>
+
+</details>
+
+<sub>✅ concluída / done · 🔄 cursando / in progress · 🟢 disponível / available · 🔒 bloqueada / locked<br>Dados de 10/12/2026 · gerado automaticamente a partir do <a href="estudos.yml">estudos.yml</a> / auto-generated from estudos.yml</sub>
+
+<!-- ESTUDOS:FIM -->
+
+---
+
+<a id="estatisticas"></a>
+### 📊 Estatísticas · Stats
+
+<!-- Painel gerado pelo workflow estatisticas.yml (.github/scripts/estatisticas.py) a cada 6 h,
+     com o GITHUB_TOKEN e as cores do brand/tokens.json. Publicado no branch saida-estatisticas. -->
+<p align="center">
+  <picture>
+    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/saida-estatisticas/estatisticas-celular-escuro.svg">
+    <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/saida-estatisticas/estatisticas-celular-claro.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/saida-estatisticas/estatisticas-desktop-escuro.svg">
+    <img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/saida-estatisticas/estatisticas-desktop-claro.svg" width="100%" alt="Estatísticas do GitHub: contribuições no último ano, sequência atual e maior sequência, commits, pull requests, repositórios públicos e linguagens por tamanho de código / GitHub stats: contributions in the last year, streaks, commits, pull requests, public repositories and languages by code size">
+  </picture>
+</p>
+
+<!-- Cobrinha gerada pelo workflow cobrinha.yml (Platane/snk) todo dia, nas cores da identidade.
+     Publicada no branch saida-cobrinha. -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/saida-cobrinha/cobrinha-escuro.svg">
+    <img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/saida-cobrinha/cobrinha-claro.svg" width="100%" alt="Cobrinha percorrendo e comendo o gráfico de contribuições do último ano / Snake eating the contribution graph of the last year">
+  </picture>
 </p>
 
 ---
