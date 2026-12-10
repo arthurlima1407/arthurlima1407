@@ -1,0 +1,44 @@
+# Cobrinha comendo o gráfico de contribuições (Platane/snk), nas cores da identidade Topologia.
+# Claro: quadrados em verde #0A7354 e cobrinha laranja #A8430B. Escuro: verde #2EE6A6 e laranja #FF8A4C.
+name: cobrinha
+
+on:
+  schedule:
+    - cron: "41 3 * * *"   # todo dia, 00:41 em Brasília
+  workflow_dispatch:
+  # No PR que muda o próprio gerador, roda para conferir o resultado antes do merge.
+  pull_request:
+    paths:
+      - .github/workflows/cobrinha.yml
+
+permissions:
+  contents: write   # só para publicar no branch saida-cobrinha
+
+concurrency:
+  group: cobrinha
+  cancel-in-progress: true
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            saida/cobrinha-claro.svg?color_snake=%23A8430B&color_dots=%23E3EFEB,%23A6DCC8,%235DB896,%2322936C,%230A7354
+            saida/cobrinha-escuro.svg?palette=github-dark&color_snake=%23FF8A4C&color_dots=%231D3B43,%23135C48,%231C8F6A,%2325C28E,%232EE6A6
+      # Publica só os SVGs num branch próprio (sem histórico), para não encher o main de commits.
+      - name: publica no branch saida-cobrinha
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo chown -R "$(id -u)" saida   # a action roda em Docker e grava como root
+          cd saida
+          git init -q -b saida-cobrinha
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "chore(saida-cobrinha): atualiza as imagens"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:saida-cobrinha
