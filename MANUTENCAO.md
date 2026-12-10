@@ -10,7 +10,7 @@ Guia para atualizar cada parte do README sem quebrar o visual. Tudo que é image
 | Cards "Agora", capturas dos projetos, tecnologias e contato | `brand/conteudo.py` (listas no topo) | `python brand/conteudo.py` |
 | Painel de estudos e lista de disciplinas | `estudos.yml` | sozinho, pelo workflow `painel-estudos` |
 | Estatísticas | nada a editar | sozinho, a cada 6 h (workflow `estatisticas`) |
-| Cobrinha | nada a editar | sozinho, todo dia (workflow `cobrinha`) |
+| Cobrinha | cores em `.github/workflows/cobrinha.yml`; moldura em `.github/scripts/moldura_cobrinha.py` | sozinho, todo dia (workflow `cobrinha`) |
 | Cores e fontes | `brand/tokens.json` | rode os dois scripts de `brand/` |
 | Textos corridos (apresentação, descrição dos projetos) | `README.md` direto | não precisa |
 
@@ -31,6 +31,8 @@ Rode os scripts sempre **da raiz do repositório**, porque o `conteudo.py` e o `
 3. Faça o commit e o push no `main`.
 
 O workflow `painel-estudos` regenera o painel e a lista do README e faz um commit sozinho. Não edite o trecho entre `<!-- ESTUDOS:INICIO -->` e `<!-- ESTUDOS:FIM -->` no README: ele é sobrescrito.
+
+> Para incluir um semestre novo, copie o bloco de um `- numero:` e mude o número e as disciplinas. O painel se ajusta sozinho ao número de semestres.
 
 > Exemplo: quando sair a nota de Sistemas Digitais, troque `ENE0039` de `cursando` para `concluida`. No começo do semestre seguinte, marque as novas matérias como `cursando`.
 
@@ -96,6 +98,28 @@ Cada execução leva menos de 30 segundos. As imagens novas podem demorar alguns
 Se um workflow falhar, o GitHub manda um e-mail. Abra a execução e veja o passo em vermelho. Os erros mais prováveis são:
 - **API do GitHub fora do ar:** rode de novo mais tarde.
 - **`estudos.yml` com erro de formatação:** confira a indentação e as chaves `{}` da linha que você mudou.
+
+## Cobrinha e a moldura
+
+O workflow `cobrinha` tem três passos:
+
+1. O **Platane/snk** desenha a cobrinha a partir do gráfico de contribuições. As cores ficam na lista `outputs` do `.github/workflows/cobrinha.yml`:
+   - `color_snake` é a cobrinha;
+   - `color_dots` são 5 cores, da casa sem contribuição até a de mais contribuições.
+
+   O `#` das cores vai escrito como `%23`.
+2. O script `.github/scripts/moldura_cobrinha.py` emoldura o SVG. É preciso porque o snk começa e termina o trajeto numa linha acima do gráfico e desenha a barra de progresso encostada na borda de baixo. O script:
+   - aumenta o `viewBox` em 16 px de cada lado (constante `MARGEM`);
+   - põe atrás um cartão com o fundo (`superficie`) e a borda (`borda`) do tema, lidos do `brand/tokens.json`. Assim a cobrinha fica no mesmo cartão do painel de estatísticas.
+
+   O script só usa a biblioteca padrão do Python, então não precisa instalar nada. Para testar no seu computador, rode-o em cópias dos SVGs do branch `saida-cobrinha`:
+   ```powershell
+   python .github/scripts/moldura_cobrinha.py cobrinha-claro.svg cobrinha-escuro.svg
+   ```
+   Ele altera os arquivos no lugar. Se o snk mudar o começo do SVG numa versão nova, o script para com o erro "cabeçalho do SVG diferente do esperado", em vez de gerar uma imagem quebrada.
+3. O resultado é publicado no branch `saida-cobrinha`.
+
+Ao trocar as cores da identidade no `tokens.json`, a moldura acompanha sozinha. As cores da cobrinha e dos quadrados precisam ser trocadas à mão no `cobrinha.yml`.
 
 ## Onde ficam as imagens automáticas
 
