@@ -1,0 +1,53 @@
+# Regenera o painel de estudos (assets/estudos/) e a lista do README a partir do estudos.yml.
+# Roda quando o estudos.yml muda, toda segunda-feira e quando chamado à mão.
+name: painel-estudos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - estudos.yml
+      - brand/**
+      - .github/scripts/painel.py
+  schedule:
+    - cron: "23 9 * * 1"   # segunda, 06:23 em Brasília
+  workflow_dispatch:
+  # No PR, só confere se o painel commitado está em dia com o estudos.yml.
+  pull_request:
+    paths:
+      - estudos.yml
+      - brand/**
+      - .github/scripts/painel.py
+      - .github/workflows/painel-estudos.yml
+
+permissions:
+  contents: write   # para salvar o painel e o README no main
+
+concurrency:
+  group: painel-estudos
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet -r .github/scripts/requirements.txt
+      - run: python .github/scripts/painel.py
+      # Commits feitos com o GITHUB_TOKEN não disparam outro workflow, então não há laço.
+      - name: confere (PR)
+        if: github.event_name == 'pull_request'
+        run: git diff --exit-code -- assets/estudos README.md || (echo "Rode python .github/scripts/painel.py e commite o resultado." && exit 1)
+      - name: salva se mudou
+        if: github.event_name != 'pull_request'
+        run: |
+          git add assets/estudos README.md
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "chore(estudos): atualiza o painel de estudos"
+          git push -q
