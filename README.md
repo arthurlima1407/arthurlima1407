@@ -50,6 +50,21 @@ Ainda estou explorando as áreas do curso, de redes e telecomunicações a desen
 ---
 
 <a id="projetos"></a>
+### 🚧 Em progresso · In progress
+
+#### 📡 mini-tcpdump + ping em C · em progresso
+
+<a href="https://github.com/arthurlima1407/mini-tcpdump-c"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-escuro.svg"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-claro.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-claro.svg" width="100%" alt="Saída do exemplo do mini-tcpdump: a tabela hash agrupa 5 pacotes de exemplo em 3 fluxos, com o total de pacotes e bytes de cada um / mini-tcpdump example output: the hash table groups 5 sample packets into 3 flows, with packet and byte totals for each"></picture></a>
+
+Estou escrevendo do zero, em C11 para Linux e sem `libpcap`, um analisador de pacotes no estilo do `tcpdump` e um `ping` próprio, para entender os protocolos de rede byte a byte.
+**Pronto (M0):** tabela hash genérica com chaves binárias, crescimento automático e testes unitários, que será a base das estatísticas por fluxo.
+**Próximo (M1):** leitura de arquivos `.pcap`, com cabeçalhos Ethernet e IPv4. Depois vêm TCP, UDP, ICMP e ARP, captura ao vivo e o `ping`.
+Início: dez. 2026 · [Roadmap](https://github.com/arthurlima1407/mini-tcpdump-c#roadmap)
+
+<em>Work in progress: a tcpdump-style packet analyzer and a ping tool, being written from scratch in C11 for Linux, without libpcap. Done: a generic hash table with unit tests. Next: an offline .pcap parser, then TCP/UDP/ICMP/ARP decoding, live capture and ping.</em>
+
+`C` `Linux` `Redes` · [Repositório](https://github.com/arthurlima1407/mini-tcpdump-c)
+
 ### 📂 Projetos acadêmicos · Academic projects
 
 <!-- Capturas geradas por brand/conteudo.py com as saídas reais dos programas. -->

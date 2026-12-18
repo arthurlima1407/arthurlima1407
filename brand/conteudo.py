@@ -2,7 +2,7 @@
 
 Saída:
   assets/agora/card-{1,2,3}-{claro,escuro}.svg      cards da seção "Agora"
-  assets/projetos/{triagem,calculadora}[-celular]-{claro,escuro}.svg   capturas de terminal
+  assets/projetos/{mini-tcpdump,triagem,calculadora}[-celular]-{claro,escuro}.svg   capturas de terminal
   assets/tecnologias/{uso,aprendendo}-{claro,escuro}.svg     chips de tecnologias
   assets/contato/{linkedin,email,instagram}-{claro,escuro}.svg  selos de contato
 
@@ -94,6 +94,21 @@ CALCULADORA = {
            "series integral checked with Simpson's rule, and a convergent series",
 }
 
+MINITCPDUMP = {
+    "titulo": "mini-tcpdump-c — M0: tabela hash",
+    "linhas": [
+        ("com", "# Pacotes de exemplo contados por fluxo na tabela hash"),
+        ("cmd", "./build/hash_demo"),
+        ("out", "3 fluxos"),
+        ("out", "proto 17 192.168.0.10:40000 -> 8.8.8.8:53  1 pacotes, 70 bytes"),
+        ("hl",  "proto 6  192.168.0.10:51000 -> 142.250.79.78:443  3 pacotes, 723 bytes"),
+        ("out", "proto 6  142.250.79.78:443 -> 192.168.0.10:51000  1 pacotes, 1514 bytes"),
+    ],
+    "alt": "Saída do exemplo do mini-tcpdump: a tabela hash agrupa 5 pacotes de exemplo em 3 fluxos, com o "
+           "total de pacotes e bytes de cada um / mini-tcpdump example output: the hash table groups 5 sample "
+           "packets into 3 flows, with packet and byte totals for each",
+}
+
 # Versões para celular: mesmos números, menos colunas, para caber com letra legível.
 TRIAGEM_CELULAR = {
     "titulo": "benchmark · resumo",
@@ -125,6 +140,22 @@ CALCULADORA_CELULAR = {
         ("hl",  "→ A série CONVERGE."),
     ],
     "alt": CALCULADORA["alt"],
+}
+
+MINITCPDUMP_CELULAR = {
+    "titulo": "mini-tcpdump · resumo",
+    "linhas": [
+        ("com", "# pacotes de exemplo por fluxo"),
+        ("cmd", "./build/hash_demo"),
+        ("out", "3 fluxos"),
+        ("out", "→ 8.8.8.8:53"),
+        ("com", "  1 pacotes, 70 bytes"),
+        ("hl",  "→ 142.250.79.78:443"),
+        ("com", "  3 pacotes, 723 bytes"),
+        ("out", "→ 192.168.0.10:51000"),
+        ("com", "  1 pacotes, 1514 bytes"),
+    ],
+    "alt": MINITCPDUMP["alt"],
 }
 
 USO = ["C++", "Python", "Git"]
@@ -236,6 +267,8 @@ def main():
         saida[f"projetos/calculadora-{tema}.svg"] = terminal(c, CALCULADORA)
         saida[f"projetos/triagem-celular-{tema}.svg"] = terminal(c, TRIAGEM_CELULAR, 420, 16, 26)
         saida[f"projetos/calculadora-celular-{tema}.svg"] = terminal(c, CALCULADORA_CELULAR, 420, 16, 26)
+        saida[f"projetos/mini-tcpdump-{tema}.svg"] = terminal(c, MINITCPDUMP)
+        saida[f"projetos/mini-tcpdump-celular-{tema}.svg"] = terminal(c, MINITCPDUMP_CELULAR, 420, 16, 26)
         saida[f"tecnologias/uso-{tema}.svg"] = chips(c, USO, False)
         saida[f"tecnologias/aprendendo-{tema}.svg"] = chips(c, APRENDENDO, True)
         for chave, (nome, det) in CONTATOS.items():
