@@ -34,14 +34,16 @@ jobs:
           outputs: |
             saida/cobrinha-claro.svg?color_snake=%23A8430B&color_dots=%23E3EFEB,%23A6DCC8,%235DB896,%2322936C,%230A7354
             saida/cobrinha-escuro.svg?palette=github-dark&color_snake=%23FF8A4C&color_dots=%231D3B43,%23135C48,%231C8F6A,%2325C28E,%232EE6A6
-      # Dá margem ao SVG e põe a cobrinha num cartão igual ao das estatísticas.
+      # Mantém a cobrinha dentro do gráfico e a põe num cartão igual ao das estatísticas.
       # Usa só a biblioteca padrão do Python que já vem no runner.
-      - name: emoldura a cobrinha
+      - name: corrige o trajeto e emoldura a cobrinha
         run: |
           sudo chown -R "$(id -u)" saida   # a action roda em Docker e grava como root
           python3 .github/scripts/moldura_cobrinha.py saida/cobrinha-claro.svg saida/cobrinha-escuro.svg
       # Publica só os SVGs num branch próprio (sem histórico), para não encher o main de commits.
+      # No PR não publica: o perfil só muda depois do merge.
       - name: publica no branch saida-cobrinha
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

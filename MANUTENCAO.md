@@ -10,7 +10,7 @@ Guia para atualizar cada parte do README sem quebrar o visual. Tudo que é image
 | Cards "Agora", capturas dos projetos, tecnologias e contato | `brand/conteudo.py` (listas no topo) | `python brand/conteudo.py` |
 | Painel de estudos e lista de disciplinas | `estudos.yml` | sozinho, pelo workflow `painel-estudos` |
 | Estatísticas | nada a editar | sozinho, a cada 6 h (workflow `estatisticas`) |
-| Cobrinha | cores em `.github/workflows/cobrinha.yml`; moldura em `.github/scripts/moldura_cobrinha.py` | sozinho, todo dia (workflow `cobrinha`) |
+| Cobrinha | cores em `.github/workflows/cobrinha.yml`; trajeto e moldura em `.github/scripts/moldura_cobrinha.py` | sozinho, todo dia (workflow `cobrinha`) |
 | Cores e fontes | `brand/tokens.json` | rode os dois scripts de `brand/` |
 | Textos corridos (apresentação, descrição dos projetos) | `README.md` direto | não precisa |
 
@@ -108,16 +108,18 @@ O workflow `cobrinha` tem três passos:
    - `color_dots` são 5 cores, da casa sem contribuição até a de mais contribuições.
 
    O `#` das cores vai escrito como `%23`.
-2. O script `.github/scripts/moldura_cobrinha.py` emoldura o SVG. É preciso porque o snk começa e termina o trajeto numa linha acima do gráfico e desenha a barra de progresso encostada na borda de baixo. O script:
-   - aumenta o `viewBox` em 16 px de cada lado (constante `MARGEM`);
-   - põe atrás um cartão com o fundo (`superficie`) e a borda (`borda`) do tema, lidos do `brand/tokens.json`. Assim a cobrinha fica no mesmo cartão do painel de estatísticas.
+2. O script `.github/scripts/moldura_cobrinha.py` corrige o trajeto e emoldura o SVG:
+   - **Trajeto:** o snk começa e termina o ciclo numa linha acima do gráfico. O script troca cada trecho de fora por um desvio por dentro, com o mesmo número de passos, para os quadrados sumirem na hora certa. No fim, confere todos os passos de todos os segmentos.
+   - **Moldura:** aumenta o `viewBox` para a margem ficar igual nos quatro lados e põe atrás um cartão com o fundo (`superficie`) e a borda (`borda`) do tema, lidos do `brand/tokens.json`. Assim a cobrinha fica no mesmo cartão do painel de estatísticas.
 
-   O script só usa a biblioteca padrão do Python, então não precisa instalar nada. Para testar no seu computador, rode-o em cópias dos SVGs do branch `saida-cobrinha`:
+   O script só usa a biblioteca padrão do Python, então não precisa instalar nada. Para testar no seu computador, rode-o em cópias de SVGs do snk:
    ```powershell
    python .github/scripts/moldura_cobrinha.py cobrinha-claro.svg cobrinha-escuro.svg
    ```
-   Ele altera os arquivos no lugar. Se o snk mudar o começo do SVG numa versão nova, o script para com o erro "cabeçalho do SVG diferente do esperado", em vez de gerar uma imagem quebrada.
-3. O resultado é publicado no branch `saida-cobrinha`.
+   Ele altera os arquivos no lugar e espera a saída original do snk. Os SVGs do branch `saida-cobrinha` já passaram por ele: rodar de novo não muda o trajeto, mas soma outra moldura.
+
+   Se a cobra ainda sair do gráfico, ou se o snk mudar o formato do SVG numa versão nova, o script para com erro. Nesse caso a imagem anterior continua no ar.
+3. O resultado é publicado no branch `saida-cobrinha`. Num PR, o workflow só testa: a imagem do perfil muda depois do merge, na próxima execução.
 
 Ao trocar as cores da identidade no `tokens.json`, a moldura acompanha sozinha. As cores da cobrinha e dos quadrados precisam ser trocadas à mão no `cobrinha.yml`.
 
