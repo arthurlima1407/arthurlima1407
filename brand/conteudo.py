@@ -40,11 +40,12 @@ CARDS = [
     },
     {
         "rotulo": "projetos · projects",
-        "titulo": ["Aberto a novos", "projetos"],
-        "sub": "Open to new projects",
-        "selo": "Aberto · Open",
+        "titulo": ["mini-tcpdump", "+ ping em C"],
+        "sub": "Network packet analyzer in C",
+        "selo": "Em andamento · In progress",
         "cor": "primaria",
-        "alt": "Aberto a novos projetos / Open to new projects",
+        "alt": "mini-tcpdump + ping em C, analisador de pacotes de rede (em andamento) / "
+               "mini-tcpdump + ping in C, a network packet analyzer (in progress)",
     },
 ]
 
