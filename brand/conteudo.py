@@ -95,18 +95,23 @@ CALCULADORA = {
 }
 
 MINITCPDUMP = {
-    "titulo": "mini-tcpdump-c — M0: tabela hash",
+    "titulo": "mini-tcpdump-c — M0, parte 1: hash FNV-1a",
     "linhas": [
-        ("com", "# Pacotes de exemplo contados por fluxo na tabela hash"),
-        ("cmd", "./build/hash_demo"),
-        ("out", "3 fluxos"),
-        ("out", "proto 17 192.168.0.10:40000 -> 8.8.8.8:53  1 pacotes, 70 bytes"),
-        ("hl",  "proto 6  192.168.0.10:51000 -> 142.250.79.78:443  3 pacotes, 723 bytes"),
-        ("out", "proto 6  142.250.79.78:443 -> 192.168.0.10:51000  1 pacotes, 1514 bytes"),
+        ("cmd", "make test"),
+        ("out", "test_power_of_two_weakness"),
+        ("hl",  "  16 IPs -> 1 bucket(s) com % 16, 16 buckets com % 101"),
+        ("out", "test_distribution"),
+        ("out", "  IP   %  16: media  625, min  625, max  625"),
+        ("out", "  IP   % 101: media   99, min   96, max  102"),
+        ("out", "  MAC  %  16: media  625, min  625, max  625"),
+        ("out", "  MAC  % 101: media   99, min   95, max  102"),
+        ("out", ""),
+        ("hl",  "19 checks, 0 falhas"),
     ],
-    "alt": "Saída do exemplo do mini-tcpdump: a tabela hash agrupa 5 pacotes de exemplo em 3 fluxos, com o "
-           "total de pacotes e bytes de cada um / mini-tcpdump example output: the hash table groups 5 sample "
-           "packets into 3 flows, with packet and byte totals for each",
+    "alt": "Trecho dos testes do mini-tcpdump: 16 IPs que diferem só nos bits altos caem em 1 bucket com "
+           "módulo 16 e em 16 buckets com módulo 101; 19 checks, 0 falhas / mini-tcpdump test excerpt: 16 IPs "
+           "that differ only in their high bits land in 1 bucket modulo 16 and in 16 buckets modulo 101; "
+           "19 checks, 0 failures",
 }
 
 # Versões para celular: mesmos números, menos colunas, para caber com letra legível.
@@ -145,15 +150,12 @@ CALCULADORA_CELULAR = {
 MINITCPDUMP_CELULAR = {
     "titulo": "mini-tcpdump · resumo",
     "linhas": [
-        ("com", "# pacotes de exemplo por fluxo"),
-        ("cmd", "./build/hash_demo"),
-        ("out", "3 fluxos"),
-        ("out", "→ 8.8.8.8:53"),
-        ("com", "  1 pacotes, 70 bytes"),
-        ("hl",  "→ 142.250.79.78:443"),
-        ("com", "  3 pacotes, 723 bytes"),
-        ("out", "→ 192.168.0.10:51000"),
-        ("com", "  1 pacotes, 1514 bytes"),
+        ("cmd", "make test"),
+        ("com", "# 16 IPs parecidos, hash FNV-1a"),
+        ("out", "com % 16    →  1 bucket"),
+        ("hl",  "com % 101   → 16 buckets"),
+        ("out", ""),
+        ("hl",  "19 checks, 0 falhas"),
     ],
     "alt": MINITCPDUMP["alt"],
 }

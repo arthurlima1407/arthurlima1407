@@ -54,14 +54,17 @@ Ainda estou explorando as áreas do curso, de redes e telecomunicações a desen
 
 #### 📡 mini-tcpdump + ping em C · em progresso
 
-<a href="https://github.com/arthurlima1407/mini-tcpdump-c"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-escuro.svg"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-claro.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-claro.svg" width="100%" alt="Saída do exemplo do mini-tcpdump: a tabela hash agrupa 5 pacotes de exemplo em 3 fluxos, com o total de pacotes e bytes de cada um / mini-tcpdump example output: the hash table groups 5 sample packets into 3 flows, with packet and byte totals for each"></picture></a>
+<a href="https://github.com/arthurlima1407/mini-tcpdump-c"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-escuro.svg"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-claro.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-claro.svg" width="100%" alt="Trecho dos testes do mini-tcpdump: 16 IPs que diferem só nos bits altos caem em 1 bucket com módulo 16 e em 16 buckets com módulo 101; 19 checks, 0 falhas / mini-tcpdump test excerpt: 16 IPs that differ only in their high bits land in 1 bucket modulo 16 and in 16 buckets modulo 101; 19 checks, 0 failures"></picture></a>
 
-Estou escrevendo do zero, em C11 para Linux e sem `libpcap`, um analisador de pacotes no estilo do `tcpdump` e um `ping` próprio, para entender os protocolos de rede byte a byte.
-**Pronto (M0):** tabela hash genérica com chaves binárias, crescimento automático e testes unitários, que será a base das estatísticas por fluxo.
-**Próximo (M1):** leitura de arquivos `.pcap`, com cabeçalhos Ethernet e IPv4. Depois vêm TCP, UDP, ICMP e ARP, captura ao vivo e o `ping`.
-Início: dez. 2026 · [Roadmap](https://github.com/arthurlima1407/mini-tcpdump-c#roadmap)
+Estou escrevendo do zero, em C11 e sem `libpcap`, um analisador de pacotes no estilo do `tcpdump` e um `ping` próprio para Linux. É um projeto de estudo: quero aprender como os pacotes são organizados byte a byte e como o Linux os entrega a um programa.
 
-<em>Work in progress: a tcpdump-style packet analyzer and a ping tool, being written from scratch in C11 for Linux, without libpcap. Done: a generic hash table with unit tests. Next: an offline .pcap parser, then TCP/UDP/ICMP/ARP decoding, live capture and ping.</em>
+- **Agora (M0, parte 1 de 5):** a função de hash FNV-1a sobre bytes está pronta, validada contra os valores oficiais. Ela é a base da tabela hash que vai guardar as estatísticas.
+- **O que os testes mostraram:** com 16 buckets, IPs como `10.0.0.1`, `10.0.0.17` e `10.0.0.33` caem todos no mesmo. Com 101, um número primo, os 16 IPs do teste se separam.
+- **A seguir:** inserção, busca, remoção e redimensionamento da tabela. Depois vem a leitura de arquivos `.pcap` (M1).
+
+Início: dez. 2026 · [Roteiro completo](https://github.com/arthurlima1407/mini-tcpdump-c#roteiro)
+
+<em>Work in progress: a tcpdump-style packet analyzer and a ping tool for Linux, being written from scratch in C11, without libpcap. Done so far: the FNV-1a hash function, tested against the official values. Next: the rest of the hash table, then an offline .pcap parser.</em>
 
 `C` `Linux` `Redes` · [Repositório](https://github.com/arthurlima1407/mini-tcpdump-c)
 
