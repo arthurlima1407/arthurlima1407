@@ -95,23 +95,20 @@ CALCULADORA = {
 }
 
 MINITCPDUMP = {
-    "titulo": "mini-tcpdump-c — M0, parte 1: hash FNV-1a",
+    "titulo": "mini-tcpdump-c — M1: cabeçalho do .pcap",
     "linhas": [
-        ("cmd", "make test"),
-        ("out", "test_power_of_two_weakness"),
-        ("hl",  "  16 IPs -> 1 bucket(s) com % 16, 16 buckets com % 101"),
-        ("out", "test_distribution"),
-        ("out", "  IP   %  16: media  625, min  625, max  625"),
-        ("out", "  IP   % 101: media   99, min   96, max  102"),
-        ("out", "  MAC  %  16: media  625, min  625, max  625"),
-        ("out", "  MAC  % 101: media   99, min   95, max  102"),
-        ("out", ""),
-        ("hl",  "19 checks, 0 falhas"),
+        ("com", "# Lê o cabeçalho de uma captura de rede, sem libpcap"),
+        ("cmd", "./build/minidump samples/http.cap"),
+        ("out", "arquivo:      samples/http.cap"),
+        ("hl",  "magic:        d4 c3 b2 a1 -> little-endian, timestamps em microssegundos"),
+        ("out", "esta maquina: little-endian (mesma ordem do arquivo)"),
+        ("out", "versao:       2.4"),
+        ("out", "snaplen:      65535"),
+        ("hl",  "linktype:     1 (Ethernet)"),
     ],
-    "alt": "Trecho dos testes do mini-tcpdump: 16 IPs que diferem só nos bits altos caem em 1 bucket com "
-           "módulo 16 e em 16 buckets com módulo 101; 19 checks, 0 falhas / mini-tcpdump test excerpt: 16 IPs "
-           "that differ only in their high bits land in 1 bucket modulo 16 and in 16 buckets modulo 101; "
-           "19 checks, 0 failures",
+    "alt": "Saída do mini-tcpdump ao ler o cabeçalho de uma captura .pcap: little-endian, timestamps em "
+           "microssegundos, versão 2.4, snaplen 65535 e enlace Ethernet / mini-tcpdump output reading a .pcap "
+           "capture header: little-endian, microsecond timestamps, version 2.4, snaplen 65535, Ethernet link type",
 }
 
 # Versões para celular: mesmos números, menos colunas, para caber com letra legível.
@@ -150,12 +147,12 @@ CALCULADORA_CELULAR = {
 MINITCPDUMP_CELULAR = {
     "titulo": "mini-tcpdump · resumo",
     "linhas": [
-        ("cmd", "make test"),
-        ("com", "# 16 IPs parecidos, hash FNV-1a"),
-        ("out", "com % 16    →  1 bucket"),
-        ("hl",  "com % 101   → 16 buckets"),
-        ("out", ""),
-        ("hl",  "19 checks, 0 falhas"),
+        ("cmd", "./build/minidump http.cap"),
+        ("hl",  "magic:    d4 c3 b2 a1"),
+        ("com", "          little-endian"),
+        ("out", "versao:   2.4"),
+        ("out", "snaplen:  65535"),
+        ("hl",  "linktype: 1 (Ethernet)"),
     ],
     "alt": MINITCPDUMP["alt"],
 }
