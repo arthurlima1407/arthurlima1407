@@ -1,0 +1,3 @@
+# Os scripts Python daqui só geram as imagens do perfil. Sem esta linha, eles entrariam na
+# contagem de linguagens do GitHub e no gráfico das estatísticas, como se fossem um projeto.
+*.py linguist-detectable=false

@@ -9,7 +9,7 @@ Guia para atualizar cada parte do README sem quebrar o visual. Tudo que é image
 | Banner, texto digitando e rodapé | `brand/gerar.py` (constantes no topo) | `python brand/gerar.py` |
 | Cards "Agora", capturas dos projetos, tecnologias e contato | `brand/conteudo.py` (listas no topo) | `python brand/conteudo.py` |
 | Painel de estudos e lista de disciplinas | `estudos.yml` | sozinho, pelo workflow `painel-estudos` |
-| Estatísticas | nada a editar | sozinho, a cada 6 h (workflow `estatisticas`) |
+| Estatísticas | nada a editar; o `.gitattributes` tira os scripts Python deste repositório da contagem de linguagens | sozinho, a cada 6 h (workflow `estatisticas`) |
 | Cobrinha | cores em `.github/workflows/cobrinha.yml`; trajeto e moldura em `.github/scripts/moldura_cobrinha.py` | sozinho, todo dia (workflow `cobrinha`) |
 | Cores e fontes | `brand/tokens.json` | rode os dois scripts de `brand/` |
 | Textos corridos (apresentação, descrição dos projetos) | `README.md` direto | não precisa |
