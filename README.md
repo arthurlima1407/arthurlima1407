@@ -20,7 +20,7 @@
   </picture>
 </p>
 
-Estudante do 2º semestre de **Engenharia de Redes de Comunicação** na **Universidade de Brasília (UnB)**.
+Estudante de **Engenharia de Redes de Comunicação** na **Universidade de Brasília (UnB)**, com os 2 primeiros semestres concluídos.
 Ainda estou explorando as áreas do curso, de redes e telecomunicações a desenvolvimento de software, e aprendendo na prática.
 
 - 🎯 Buscando: estágio em redes ou desenvolvimento
@@ -43,7 +43,7 @@ Ainda estou explorando as áreas do curso, de redes e telecomunicações a desen
 
 <!-- Cards gerados por brand/conteudo.py (lista CARDS). -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/agora/card-1-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/agora/card-1-claro.svg" width="264" alt="Estudando Engenharia de Redes de Comunicação na UnB, 2º semestre (cursando) / Studying Network Engineering at UnB, 2nd semester (in progress)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/agora/card-1-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/agora/card-1-claro.svg" width="264" alt="Estudando Engenharia de Redes de Comunicação na UnB, 2 de 10 semestres concluídos (cursando) / Studying Network Engineering at UnB, 2 of 10 semesters done (in progress)"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/agora/card-2-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/agora/card-2-claro.svg" width="264" alt="Busco estágio em redes ou desenvolvimento (disponível) / Seeking an internship in networking or software (available)"></picture>
   <a href="https://github.com/arthurlima1407/mini-tcpdump-c"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/agora/card-3-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/agora/card-3-claro.svg" width="264" alt="mini-tcpdump + ping em C, analisador de pacotes de rede (em andamento) / mini-tcpdump + ping in C, a network packet analyzer (in progress)"></picture></a>
 </p>
@@ -125,12 +125,12 @@ Projeto final de Computação para Engenharia · jun. 2026 · revisado e publica
     <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-celular-escuro.svg">
     <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-celular-claro.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-desktop-escuro.svg">
-    <img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-desktop-claro.svg" width="100%" alt="Painel de estudos de Engenharia de Redes de Comunicação na UnB: 44 de 182 créditos concluídos (24%), 4 cursando, por semestre / Study dashboard: 44 of 182 credits done (24%)">
+    <img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/estudos/painel-desktop-claro.svg" width="100%" alt="Painel de estudos de Engenharia de Redes de Comunicação na UnB: 48 de 182 créditos concluídos (26%), por semestre / Study dashboard: 48 of 182 credits done (26%)">
   </picture>
 </p>
 
 <details>
-<summary><b>Disciplinas por semestre · Courses by semester</b> — 44/182 créditos (24%)</summary>
+<summary><b>Disciplinas por semestre · Courses by semester</b> — 48/182 créditos (26%)</summary>
 
 **1º semestre · Semester 1** · 20/20 créditos
 
@@ -141,11 +141,11 @@ Projeto final de Computação para Engenharia · jun. 2026 · revisado e publica
 - ✅ Física 1 Experimental <sub>`IFD0173` · 2 cr · concluída / done · <em>Physics 1 Lab</em></sub>
 - ✅ Introdução à Engenharia de Redes de Comunicação <sub>`ENE0454` · 2 cr · concluída / done · <em>Introduction to Network Engineering</em></sub>
 
-**2º semestre · Semester 2** · 24/28 créditos
+**2º semestre · Semester 2** · 28/28 créditos
 
 - ✅ Probabilidade e Estatística <sub>`EST0023` · 4 cr · concluída / done · <em>Probability and Statistics</em></sub>
 - ✅ Cálculo 2 <sub>`MAT0026` · 6 cr · concluída / done · <em>Calculus 2</em></sub>
-- 🔄 Sistemas Digitais <sub>`ENE0039` · 4 cr · cursando / in progress · <em>Digital Systems</em></sub>
+- ✅ Sistemas Digitais <sub>`ENE0039` · 4 cr · concluída / done · <em>Digital Systems</em></sub>
 - ✅ Laboratório de Sistemas Digitais <sub>`ENE0040` · 2 cr · concluída / done · <em>Digital Systems Lab</em></sub>
 - ✅ Física 2 <sub>`IFD0175` · 4 cr · concluída / done · <em>Physics 2</em></sub>
 - ✅ Algoritmos e Estrutura de Dados <sub>`ENE0013` · 4 cr · concluída / done · <em>Algorithms and Data Structures</em></sub>
@@ -157,8 +157,8 @@ Projeto final de Computação para Engenharia · jun. 2026 · revisado e publica
 - 🟢 Cálculo 3 <sub>`MAT0027` · 6 cr · disponível / available · <em>Calculus 3</em></sub>
 - 🟢 Introdução à Álgebra Linear <sub>`MAT0031` · 4 cr · disponível / available · <em>Introduction to Linear Algebra</em></sub>
 - 🟢 Fundamentos de Redes <sub>`ENE0274` · 4 cr · disponível / available · <em>Networking Fundamentals</em></sub>
-- 🔒 Sistemas Microprocessados <sub>`ENE0056` · 4 cr · bloqueada / locked · <em>Microprocessor Systems</em></sub>
-- 🔒 Laboratório de Sistemas Microprocessados <sub>`ENE0440` · 2 cr · bloqueada / locked · <em>Microprocessor Systems Lab</em></sub>
+- 🟢 Sistemas Microprocessados <sub>`ENE0056` · 4 cr · disponível / available · <em>Microprocessor Systems</em></sub>
+- 🟢 Laboratório de Sistemas Microprocessados <sub>`ENE0440` · 2 cr · disponível / available · <em>Microprocessor Systems Lab</em></sub>
 - 🟢 Projeto Integrador de Fundamentos <sub>`ENE0450` · 4 cr · disponível / available · <em>Fundamentals Capstone Project</em></sub>
 
 **4º semestre · Semester 4** · 0/24 créditos
@@ -213,7 +213,7 @@ Projeto final de Computação para Engenharia · jun. 2026 · revisado e publica
 
 </details>
 
-<sub>✅ concluída / done · 🔄 cursando / in progress · 🟢 disponível / available · 🔒 bloqueada / locked<br>Dados de 10/12/2026 · gerado automaticamente a partir do <a href="estudos.yml">estudos.yml</a> / auto-generated from estudos.yml</sub>
+<sub>✅ concluída / done · 🔄 cursando / in progress · 🟢 disponível / available · 🔒 bloqueada / locked<br>Dados de 20/12/2026 · gerado automaticamente a partir do <a href="estudos.yml">estudos.yml</a> / auto-generated from estudos.yml</sub>
 
 <!-- ESTUDOS:FIM -->
 

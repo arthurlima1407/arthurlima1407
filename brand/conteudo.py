@@ -23,11 +23,11 @@ CARDS = [
     {
         "rotulo": "estudando · studying",
         "titulo": ["Engenharia de Redes", "de Comunicação"],
-        "sub": "UnB · 2º semestre / 2nd semester",
+        "sub": "UnB · 2 de 10 semestres / 2 of 10",
         "selo": "Cursando · In progress",
         "cor": "primaria",
-        "alt": "Estudando Engenharia de Redes de Comunicação na UnB, 2º semestre (cursando) / "
-               "Studying Network Engineering at UnB, 2nd semester (in progress)",
+        "alt": "Estudando Engenharia de Redes de Comunicação na UnB, 2 de 10 semestres concluídos (cursando) / "
+               "Studying Network Engineering at UnB, 2 of 10 semesters done (in progress)",
     },
     {
         "rotulo": "carreira · career",
