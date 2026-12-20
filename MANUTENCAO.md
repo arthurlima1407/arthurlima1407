@@ -34,7 +34,7 @@ O workflow `painel-estudos` regenera o painel e a lista do README e faz um commi
 
 > Para incluir um semestre novo, copie o bloco de um `- numero:` e mude o número e as disciplinas. O painel se ajusta sozinho ao número de semestres.
 
-> Exemplo: quando sair a nota de Sistemas Digitais, troque `ENE0039` de `cursando` para `concluida`. No começo do semestre seguinte, marque as novas matérias como `cursando`.
+> Exemplo: no começo do semestre, marque as matérias em que se matriculou como `cursando`. Quando for aprovado, troque para `concluida` e veja no PPC quais matérias ela libera, para passá-las de `bloqueada` para `disponivel`.
 
 Se a mudança for por um PR, rode `python .github/scripts/painel.py` antes e commite o resultado. No PR o workflow só confere se o painel está em dia; ele não commita.
 
@@ -50,7 +50,7 @@ Se a mudança for por um PR, rode `python .github/scripts/painel.py` antes e com
 2. Rode `python brand/conteudo.py`.
 3. Faça o commit dos SVGs em `assets/agora/` junto com o `conteudo.py`.
 
-Para o 2º semestre virar 3º, por exemplo, mude o `sub` e o `alt` do primeiro card. O README não precisa mudar, porque os nomes dos arquivos continuam os mesmos.
+Ao terminar um semestre, por exemplo, mude o `sub` e o `alt` do primeiro card. No README, atualize o `alt` do card e a frase da apresentação que diz quantos semestres você concluiu.
 
 Se a fonte não tiver algum caractere (um emoji, por exemplo), o script para com um erro dizendo qual é. Troque o caractere por outro.
 
