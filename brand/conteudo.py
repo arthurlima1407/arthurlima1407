@@ -158,7 +158,7 @@ MINITCPDUMP_CELULAR = {
     "alt": MINITCPDUMP["alt"],
 }
 
-USO = ["C++", "Python", "Git"]
+USO = ["C++", "Git"]
 APRENDENDO = ["C", "Linux"]
 
 CONTATOS = {

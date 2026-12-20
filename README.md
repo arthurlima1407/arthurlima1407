@@ -105,7 +105,7 @@ Projeto final de Computação para Engenharia · jun. 2026 · revisado e publica
 <!-- Chips gerados por brand/conteudo.py (listas USO e APRENDENDO). -->
 <p align="center"><b>Uso · I use</b></p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/tecnologias/uso-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/tecnologias/uso-claro.svg" alt="Uso / I use: C++, Python, Git"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/tecnologias/uso-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/tecnologias/uso-claro.svg" alt="Uso / I use: C++, Git"></picture>
 </p>
 <p align="center"><b>Aprendendo · Learning</b></p>
 <p align="center">
