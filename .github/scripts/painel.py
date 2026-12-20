@@ -82,8 +82,9 @@ ANIM = ("@keyframes pisca{50%{opacity:.45}}.cursando{animation:pisca 1.8s ease-i
 
 def alt():
     tot, total, pct = resumo()
+    cursando = f", {tot['cursando']} cursando" if tot["cursando"] else ""  # entre semestres não há nada em curso
     return (f"Painel de estudos de {DADOS['curso']} na {DADOS['universidade']}: {tot['concluida']} de "
-            f"{total} créditos concluídos ({pct}%), {tot['cursando']} cursando, por semestre / Study dashboard: "
+            f"{total} créditos concluídos ({pct}%){cursando}, por semestre / Study dashboard: "
             f"{tot['concluida']} of {total} credits done ({pct}%)")
 
 
@@ -100,7 +101,8 @@ def desktop(c):
              TITULO.texto(f"{DADOS['curso']} · {DADOS['universidade']}", 28, 44, 20, c["texto"]),
              MONO.texto(f"{tot['concluida']}/{total} créditos · {pct}%", w - 28, 44, 15, c["primaria"], "end"),
              barra(c, 28, 62, w - 56, 10, tot, total),
-             TITULO.texto(f"{tot['concluida']} of {total} credits done · {tot['cursando']} in progress",
+             TITULO.texto(f"{tot['concluida']} of {total} credits done"
+                          + (f" · {tot['cursando']} in progress" if tot["cursando"] else ""),
                           28, 98, 13.5, c["texto-suave"])]
     x = 28
     for s in sems:

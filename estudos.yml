@@ -13,7 +13,7 @@
 curso: Engenharia de Redes de Comunicação
 curso_en: Network Engineering
 universidade: UnB
-atualizado: 2026-12-10
+atualizado: 2026-12-20
 
 semestres:
   - numero: 1
@@ -28,7 +28,7 @@ semestres:
     disciplinas:
       - {codigo: EST0023, nome: Probabilidade e Estatística, en: Probability and Statistics, creditos: 4, status: concluida}
       - {codigo: MAT0026, nome: Cálculo 2, en: Calculus 2, creditos: 6, status: concluida}
-      - {codigo: ENE0039, nome: Sistemas Digitais, en: Digital Systems, creditos: 4, status: cursando}
+      - {codigo: ENE0039, nome: Sistemas Digitais, en: Digital Systems, creditos: 4, status: concluida}
       - {codigo: ENE0040, nome: Laboratório de Sistemas Digitais, en: Digital Systems Lab, creditos: 2, status: concluida}
       - {codigo: IFD0175, nome: Física 2, en: Physics 2, creditos: 4, status: concluida}
       - {codigo: ENE0013, nome: Algoritmos e Estrutura de Dados, en: Algorithms and Data Structures, creditos: 4, status: concluida}
@@ -39,8 +39,8 @@ semestres:
       - {codigo: MAT0027, nome: Cálculo 3, en: Calculus 3, creditos: 6, status: disponivel}
       - {codigo: MAT0031, nome: Introdução à Álgebra Linear, en: Introduction to Linear Algebra, creditos: 4, status: disponivel}
       - {codigo: ENE0274, nome: Fundamentos de Redes, en: Networking Fundamentals, creditos: 4, status: disponivel}
-      - {codigo: ENE0056, nome: Sistemas Microprocessados, en: Microprocessor Systems, creditos: 4, status: bloqueada}
-      - {codigo: ENE0440, nome: Laboratório de Sistemas Microprocessados, en: Microprocessor Systems Lab, creditos: 2, status: bloqueada}
+      - {codigo: ENE0056, nome: Sistemas Microprocessados, en: Microprocessor Systems, creditos: 4, status: disponivel}
+      - {codigo: ENE0440, nome: Laboratório de Sistemas Microprocessados, en: Microprocessor Systems Lab, creditos: 2, status: disponivel}
       - {codigo: ENE0450, nome: Projeto Integrador de Fundamentos, en: Fundamentals Capstone Project, creditos: 4, status: disponivel}
   - numero: 4
     disciplinas:
