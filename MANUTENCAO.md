@@ -109,7 +109,7 @@ O workflow `cobrinha` tem três passos:
 
    O `#` das cores vai escrito como `%23`.
 2. O script `.github/scripts/moldura_cobrinha.py` corrige o trajeto e emoldura o SVG:
-   - **Trajeto:** o snk começa e termina o ciclo numa linha acima do gráfico. O script troca cada trecho de fora por um desvio por dentro, com o mesmo número de passos, para os quadrados sumirem na hora certa. No fim, confere todos os passos de todos os segmentos.
+   - **Trajeto:** o snk começa e termina o ciclo numa linha acima do gráfico. O script troca cada trecho de fora por um desvio por dentro, com o mesmo número de passos, para os quadrados sumirem na hora certa. Se o espaço for pouco, a cobra pode passar por cima do próprio corpo por um instante. No fim, confere todos os passos de todos os segmentos.
    - **Moldura:** aumenta o `viewBox` para a margem ficar igual nos quatro lados e põe atrás um cartão com o fundo (`superficie`) e a borda (`borda`) do tema, lidos do `brand/tokens.json`. Assim a cobrinha fica no mesmo cartão do painel de estatísticas.
 
    O script só usa a biblioteca padrão do Python, então não precisa instalar nada. Para testar no seu computador, rode-o em cópias de SVGs do snk:

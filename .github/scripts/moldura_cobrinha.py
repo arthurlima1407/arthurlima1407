@@ -20,6 +20,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 CASA = 16    # px entre duas casas do gráfico
 PASSO = 100  # ms por passo da cobra
+FOLGA = 12   # quantos passos vizinhos um desvio pode refazer
 
 
 def ler_casas(svg):
@@ -48,28 +49,32 @@ def ler_segmento(svg, n, total):
     return (caminho + [pontos[ts[-1]]] * total)[:total]
 
 
-def desvio(casas, antes, depois, passos, inicio, n_seg, ciclo):
+def desvio(casas, antes, fixos, depois, passos, inicio, n_seg, ciclo):
     """Caminho de `passos` casas por dentro do gráfico, ligando antes[-1] a depois[0].
 
-    Não deixa a cabeça bater no corpo e evita casas ainda não comidas; no empate, faz menos curvas.
+    `fixos` diz em que passo a cabeça precisa estar numa casa, por comer um quadrado ali.
+    Devolve (custo, caminho). O custo conta, nesta ordem: vezes em que a cabeça passa por cima
+    do corpo, casas atravessadas antes de serem comidas e curvas.
     """
     corpo = n_seg - 1
-    camada = {tuple(antes[-max(corpo, 2):]): ((0, 0), None)}
+    camada = {tuple(antes[-max(corpo, 2):]): ((0, 0, 0), None)}
     camadas = [camada]
     for i in range(passos + len(depois)):
         nova = {}
         for est, (custo, _) in camada.items():
             x, y = est[-1]
-            if i < passos:
-                opcoes = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-            else:
+            if i >= passos:
                 opcoes = [depois[i - passos]]
+            elif i in fixos:
+                opcoes = [fixos[i]]
+            else:
+                opcoes = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
             for p in opcoes:
-                if p not in casas or abs(p[0] - x) + abs(p[1] - y) != 1 or p in est[-corpo:]:
+                if p not in casas or abs(p[0] - x) + abs(p[1] - y) != 1:
                     continue
                 inteira = i < passos and casas[p] > (inicio + i) % ciclo
                 curva = (p[0] - x, p[1] - y) != (x - est[-2][0], y - est[-2][1])
-                c = (custo[0] + inteira, custo[1] + curva)
+                c = (custo[0] + (p in est[-corpo:]), custo[1] + inteira, custo[2] + curva)
                 chave = est[1:] + (p,)
                 if chave not in nova or c < nova[chave][0]:
                     nova[chave] = (c, est)
@@ -102,24 +107,25 @@ def por_dentro(cabeca, casas, n_seg):
         while cabeca[fim % n] not in casas:
             fim += 1
         melhor = None
-        # Se não couber sem bater no corpo, refaz também alguns passos vizinhos.
-        for folga in range(9):
+        # Se não couber sem passar por cima do corpo, refaz também alguns passos vizinhos.
+        # Se nem assim couber, fica o caminho em que isso acontece menos vezes.
+        for folga in range(max(0, min(FOLGA, n - (fim - i) - 2)) + 1):
             for a in range(folga + 1):
                 ini, ate = i - a, fim + folga - a
-                refeitos = [(k % n, cabeca[k % n]) for k in range(ini, ate)]
-                # Não dá para refazer o passo em que um quadrado é comido.
-                if any(casas.get(p) and abs(casas[p] - k) < 1.5 for k, p in refeitos):
-                    continue
+                refeitos = [cabeca[k % n] for k in range(ini, ate)]
+                # O quadrado some no passo anterior à chegada da cabeça; ela tem de chegar na hora.
+                fixos = {k: p for k, p in enumerate(refeitos)
+                         if casas.get(p) and abs(casas[p] - (ini + k) % n) < 1.5}
                 antes = [cabeca[k % n] for k in range(ini - max(n_seg, 3), ini)]
                 depois = [cabeca[k % n] for k in range(ate, ate + n_seg)]
                 if antes[-1] not in casas or depois[0] not in casas:
                     continue
                 # Da continuação, só conta o que já está dentro do gráfico.
                 corte = next((k for k, p in enumerate(depois) if p not in casas), len(depois))
-                r = desvio(casas, antes, depois[:corte], ate - ini, ini % n, n_seg, n)
+                r = desvio(casas, antes, fixos, depois[:corte], ate - ini, ini % n, n_seg, n)
                 if r and (melhor is None or r[0] < melhor[0]):
                     melhor = (r[0], ini, r[1])
-            if melhor:
+            if melhor and melhor[0][0] == 0:
                 break
         if not melhor:
             sys.exit(f"não achei desvio por dentro do gráfico para os passos {i % n} a {fim % n}")
