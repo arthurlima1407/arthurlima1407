@@ -96,20 +96,22 @@ CALCULADORA = {
 }
 
 MINITCPDUMP = {
-    "titulo": "mini-tcpdump-c — M1: cabeçalho do .pcap",
+    "titulo": "mini-tcpdump-c — M1: pacotes de um .pcap",
     "linhas": [
-        ("com", "# Lê o cabeçalho de uma captura de rede, sem libpcap"),
+        ("com", "# Lê os pacotes de uma captura de rede, sem libpcap"),
         ("cmd", "./build/minidump samples/http.cap"),
-        ("out", "arquivo:      samples/http.cap"),
-        ("hl",  "magic:        d4 c3 b2 a1 -> little-endian, timestamps em microssegundos"),
-        ("out", "esta maquina: little-endian (mesma ordem do arquivo)"),
-        ("out", "versao:       2.4"),
-        ("out", "snaplen:      65535"),
-        ("hl",  "linktype:     1 (Ethernet)"),
+        ("out", "magic:        d4 c3 b2 a1 -> little-endian, timestamps em microssegundos"),
+        ("com", "..."),
+        ("out", "linktype:     1 (Ethernet)"),
+        ("out", ""),
+        ("out", "    1  1084443427.311224  62 bytes"),
+        ("out", "    2  1084443428.222534  62 bytes"),
+        ("com", "..."),
+        ("hl",  "43 pacotes, 25091 bytes capturados"),
     ],
-    "alt": "Saída do mini-tcpdump ao ler o cabeçalho de uma captura .pcap: little-endian, timestamps em "
-           "microssegundos, versão 2.4, snaplen 65535 e enlace Ethernet / mini-tcpdump output reading a .pcap "
-           "capture header: little-endian, microsecond timestamps, version 2.4, snaplen 65535, Ethernet link type",
+    "alt": "Trechos da saída do mini-tcpdump ao ler uma captura .pcap: Ethernet, little-endian, uma linha por "
+           "pacote com horário e tamanho, e o total de 43 pacotes e 25.091 bytes / mini-tcpdump output excerpt "
+           "reading a .pcap capture: one line per packet with time and size, 43 packets and 25,091 bytes in total",
 }
 
 # Versões para celular: mesmos números, menos colunas, para caber com letra legível.
@@ -149,11 +151,11 @@ MINITCPDUMP_CELULAR = {
     "titulo": "mini-tcpdump · resumo",
     "linhas": [
         ("cmd", "./build/minidump http.cap"),
-        ("hl",  "magic:    d4 c3 b2 a1"),
-        ("com", "          little-endian"),
-        ("out", "versao:   2.4"),
-        ("out", "snaplen:  65535"),
-        ("hl",  "linktype: 1 (Ethernet)"),
+        ("com", "..."),
+        ("out", "1  1084443427.311224  62 bytes"),
+        ("out", "2  1084443428.222534  62 bytes"),
+        ("com", "..."),
+        ("hl",  "43 pacotes, 25091 bytes"),
     ],
     "alt": MINITCPDUMP["alt"],
 }

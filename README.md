@@ -55,17 +55,17 @@ Ainda estou explorando as áreas do curso, de redes e telecomunicações a desen
 
 #### 📡 mini-tcpdump + ping em C · em andamento
 
-<a href="https://github.com/arthurlima1407/mini-tcpdump-c"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-escuro.svg"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-claro.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-claro.svg" width="100%" alt="Saída do mini-tcpdump ao ler o cabeçalho de uma captura .pcap: little-endian, timestamps em microssegundos, versão 2.4, snaplen 65535 e enlace Ethernet / mini-tcpdump output reading a .pcap capture header: little-endian, microsecond timestamps, version 2.4, snaplen 65535, Ethernet link type"></picture></a>
+<a href="https://github.com/arthurlima1407/mini-tcpdump-c"><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-escuro.svg"><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-celular-claro.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-escuro.svg"><img src="https://raw.githubusercontent.com/arthurlima1407/arthurlima1407/main/assets/projetos/mini-tcpdump-claro.svg" width="100%" alt="Trechos da saída do mini-tcpdump ao ler uma captura .pcap: Ethernet, little-endian, uma linha por pacote com horário e tamanho, e o total de 43 pacotes e 25.091 bytes / mini-tcpdump output excerpt reading a .pcap capture: one line per packet with time and size, 43 packets and 25,091 bytes in total"></picture></a>
 
 Estou escrevendo do zero, em C11 e sem `libpcap`, um analisador de pacotes no estilo do `tcpdump` e um `ping` próprio para Linux. É um projeto de estudo: quero aprender como os pacotes são organizados byte a byte e como o Linux os entrega a um programa.
 
 - **Pronto (M0):** a tabela hash que vai guardar as estatísticas. No stress test, 100 mil operações aleatórias bateram com um modelo de busca linear, sem nenhuma divergência.
-- **Agora (M1):** leitura de arquivos `.pcap`. O programa já interpreta o cabeçalho global nas duas ordens de bytes e recusa arquivos inválidos.
-- **A seguir:** registros de pacote, Ethernet e IPv4. Depois vêm TCP, UDP, ICMP e ARP, a captura ao vivo e o `ping`.
+- **Agora (M1):** leitura de arquivos `.pcap`. O programa já lista os pacotes de uma captura, com horário e tamanho, nas duas ordens de bytes, e recusa arquivos inválidos ou cortados no meio.
+- **A seguir:** Ethernet e IPv4. Depois vêm TCP, UDP, ICMP e ARP, a captura ao vivo e o `ping`.
 
 Início: dez. 2026 · [Roteiro completo](https://github.com/arthurlima1407/mini-tcpdump-c#roteiro)
 
-<em>Work in progress: a tcpdump-style packet analyzer and a ping tool for Linux, being written from scratch in C11, without libpcap. Done: the hash table for traffic statistics, stress-tested with 100,000 random operations, and the .pcap global header parser. Next: packet records, Ethernet and IPv4.</em>
+<em>Work in progress: a tcpdump-style packet analyzer and a ping tool for Linux, being written from scratch in C11, without libpcap. Done: the hash table for traffic statistics, stress-tested with 100,000 random operations, and a .pcap reader that lists each packet with its time and size. Next: Ethernet and IPv4.</em>
 
 `C` `Linux` `Redes` · [Repositório](https://github.com/arthurlima1407/mini-tcpdump-c)
 
