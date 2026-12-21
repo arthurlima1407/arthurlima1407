@@ -60,7 +60,7 @@ Ainda estou explorando as áreas do curso, de redes e telecomunicações a desen
 Estou escrevendo do zero, em C11 e sem `libpcap`, um analisador de pacotes no estilo do `tcpdump` e um `ping` próprio para Linux. É um projeto de estudo: quero aprender como os pacotes são organizados byte a byte e como o Linux os entrega a um programa.
 
 - **Pronto (M0):** a tabela hash que vai guardar as estatísticas. No stress test, 100 mil operações aleatórias bateram com um modelo de busca linear, sem nenhuma divergência.
-- **Agora (M1):** leitura de arquivos `.pcap`. O programa já lista os pacotes de uma captura, com horário e tamanho, nas duas ordens de bytes, e recusa arquivos inválidos ou cortados no meio.
+- **Agora (M1):** leitura de arquivos `.pcap`. O programa já lista os pacotes de uma captura, com horário e tamanho, nas duas ordens de bytes. Ele recusa arquivos inválidos e avisa em qual pacote uma captura cortada parou.
 - **A seguir:** Ethernet e IPv4. Depois vêm TCP, UDP, ICMP e ARP, a captura ao vivo e o `ping`.
 
 Início: dez. 2026 · [Roteiro completo](https://github.com/arthurlima1407/mini-tcpdump-c#roteiro)
