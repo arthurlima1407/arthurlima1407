@@ -14,7 +14,6 @@ movimento, o desenho fica estático e completo.
 Uso:  python brand/gerar.py      (requer: pip install fonttools)
 """
 import json
-import math
 from pathlib import Path
 
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -22,6 +21,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
+from brasilia import brasilia
 from globo import globo
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -132,67 +132,6 @@ def svg(w, h, titulo, desc, corpo, css):
             f'<style>{css}</style><defs>{defs}</defs>{corpo}</svg>\n')
 
 
-# --------------------------------------------------------------------------
-# Rede: nós, enlaces e pacotes
-# --------------------------------------------------------------------------
-def rede(nos, enlaces, rotas, c, escala=1.0, prefixo="r"):
-    """nos: {id: (x, y, r)}; enlaces: [(a, b)]; rotas: [(lista de nós, duração s, atraso s)]."""
-    css, corpo = [], []
-    corpo.append(f'<g stroke="{c["primaria"]}" stroke-width="{fmt(1.4 * escala)}" '
-                 f'stroke-opacity=".38" fill="none">')
-    for a, b in enlaces:
-        (x1, y1, _), (x2, y2, _) = nos[a], nos[b]
-        corpo.append(f'<path d="M{fmt(x1)} {fmt(y1)}L{fmt(x2)} {fmt(y2)}"/>')
-    corpo.append("</g>")
-    # fluxo tracejado sobre os enlaces
-    corpo.append(f'<g class="{prefixo}-fluxo" stroke="{c["primaria"]}" '
-                 f'stroke-width="{fmt(1.4 * escala)}" stroke-opacity=".7" '
-                 f'stroke-dasharray="{fmt(3 * escala)} {fmt(14 * escala)}" fill="none">')
-    for a, b in enlaces:
-        (x1, y1, _), (x2, y2, _) = nos[a], nos[b]
-        corpo.append(f'<path d="M{fmt(x1)} {fmt(y1)}L{fmt(x2)} {fmt(y2)}"/>')
-    corpo.append("</g>")
-    # nós
-    for i, (n, (x, y, r)) in enumerate(nos.items()):
-        corpo.append(f'<circle class="{prefixo}-pulso" style="animation-delay:{fmt(i * .45)}s" '
-                     f'cx="{fmt(x)}" cy="{fmt(y)}" r="{fmt(r + 5 * escala)}" fill="none" '
-                     f'stroke="{c["primaria"]}" stroke-opacity=".5" stroke-width="{fmt(escala)}"/>')
-        corpo.append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{fmt(r)}" fill="{c["superficie"]}" '
-                     f'stroke="{c["primaria"]}" stroke-width="{fmt(2 * escala)}"/>')
-        corpo.append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{fmt(r * .38)}" fill="{c["primaria"]}"/>')
-    # pacotes: cada um percorre uma rota com velocidade constante
-    anim = []
-    for k, (rota, dur, atraso) in enumerate(rotas):
-        pts = [nos[n][:2] for n in rota]
-        segs = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
-        total = sum(segs)
-        quadros, acum = [], 0.0
-        for i, p in enumerate(pts):
-            if i:
-                acum += segs[i - 1]
-            pct = 6 + 88 * acum / total
-            quadros.append(f"{fmt(pct)}%{{transform:translate({fmt(p[0])}px,{fmt(p[1])}px);opacity:1}}")
-        x0, y0 = pts[0]
-        xm, ym = [(a + b) / 2 for a, b in zip(pts[0], pts[1])]
-        cls = f"{prefixo}-p{k}"
-        cor = c["destaque"] if k % 2 == 0 else c["primaria"]
-        css.append(f".{cls}{{transform:translate({fmt(xm)}px,{fmt(ym)}px)}}")
-        anim.append(
-            f"@keyframes {cls}{{0%{{transform:translate({fmt(x0)}px,{fmt(y0)}px);opacity:0}}"
-            f"{''.join(quadros)}"
-            f"100%{{transform:translate({fmt(pts[-1][0])}px,{fmt(pts[-1][1])}px);opacity:0}}}}"
-            f".{cls}{{animation:{cls} {fmt(dur)}s linear {fmt(atraso)}s infinite both}}")
-        corpo.append(f'<g class="{cls}"><circle r="{fmt(9 * escala)}" fill="{cor}" fill-opacity=".25"/>'
-                     f'<circle r="{fmt(4.5 * escala)}" fill="{cor}"/></g>')
-    css.append(f".{prefixo}-pulso{{opacity:0;transform-box:fill-box;transform-origin:center}}")
-    anim.append(
-        f"@keyframes {prefixo}-pulso{{0%{{opacity:.9;transform:scale(.6)}}70%,100%{{opacity:0;transform:scale(1.9)}}}}"
-        f".{prefixo}-pulso{{animation:{prefixo}-pulso 3.6s ease-out infinite}}"
-        f"@keyframes {prefixo}-fluxo{{to{{stroke-dashoffset:{fmt(-34 * escala)}}}}}"
-        f".{prefixo}-fluxo{{animation:{prefixo}-fluxo 1.6s linear infinite}}")
-    return "".join(corpo), "".join(css), "".join(anim)
-
-
 def grade(w, h, c, passo=32):
     return (f'<pattern id="pontos" width="{passo}" height="{passo}" patternUnits="userSpaceOnUse">'
             f'<circle cx="2" cy="2" r="1.1" fill="{c["primaria"]}" fill-opacity=".14"/></pattern>'
@@ -249,33 +188,34 @@ def banner_celular(c):
 
 
 # --------------------------------------------------------------------------
-# Rodapé: um pacote atravessa a rede e chega ao último nó
+# Rodapé: Brasília, com a Torre de TV transmitindo
 # --------------------------------------------------------------------------
 ALT_RODAPE = "Obrigado pela visita / Thanks for visiting"
-DESC_RODAPE = "Um pacote de dados atravessa uma linha de nós de rede até o destino."
+DESC_RODAPE = ("Silhueta de Brasília, com a Torre de TV transmitindo, a Catedral, "
+               "o Congresso Nacional e a Ponte JK.")
 
 
-def rodape(c, w, h, tam_pt, tam_en, empilhado=False):
-    y = h * (.3 if empilhado else .42)
-    fr = (.1, .26, .42, .58, .74, .9) if empilhado else (.05, .15, .25, .35, .45, .56)
-    k = w / 1280 if not empilhado else .9
-    nos = {f"n{i}": (w * f, y + (14 if i % 2 else -14) * k, 7 if i < 5 else 11)
-           for i, f in enumerate(fr)}
-    enl = [(f"n{i}", f"n{i + 1}") for i in range(5)]
-    rotas = [([f"n{i}" for i in range(6)], 5, 0)]
-    r_corpo, r_css, r_anim = rede(nos, enl, rotas, c, escala=k + .3, prefixo="f")
-    if empilhado:
-        yt = h * .68
-        textos = (TITULO.texto(RODAPE_PT, w / 2, yt, tam_pt, c["texto"], "middle")
-                  + MONO.texto(RODAPE_EN, w / 2, yt + tam_en * 1.7, tam_en, c["texto-suave"], "middle"))
-    else:
-        xt = w * .62
-        textos = (TITULO.texto(RODAPE_PT, xt, y + tam_pt * .1, tam_pt, c["texto"])
-                  + MONO.texto(RODAPE_EN, xt, y + tam_pt * .1 + tam_en * 1.6, tam_en, c["texto-suave"]))
+def rodape_desktop(c):
+    w, h = 1280, 200
+    b_corpo, b_anim = brasilia(c, w, h, chao=180, lago=948, torre=508, catedral=630, congresso=816, ponte=1098, ceu=24)
     corpo = (f'<rect width="{w}" height="{h}" rx="18" fill="{c["fundo"]}"/>'
              f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="17.5" fill="none" stroke="{c["borda"]}"/>'
-             + grade(w, h, c, 28) + r_corpo + textos)
-    return svg(w, h, ALT_RODAPE, DESC_RODAPE, corpo, r_css + movimento(r_anim))
+             + grade(w, h, c, 28) + recorte(w, h, b_corpo)
+             + TITULO.texto(RODAPE_PT, 64, 100, 30, c["texto"])
+             + MONO.texto(RODAPE_EN, 64, 127, 16, c["texto-suave"]))
+    return svg(w, h, ALT_RODAPE, DESC_RODAPE, corpo, movimento(b_anim))
+
+
+def rodape_celular(c):
+    w, h = 720, 330
+    b_corpo, b_anim = brasilia(c, w, h, chao=300, lago=468, torre=66, catedral=158, congresso=332, ponte=590,
+                               k=1.12, k_ponte=.74)
+    corpo = (f'<rect width="{w}" height="{h}" rx="18" fill="{c["fundo"]}"/>'
+             f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="17.5" fill="none" stroke="{c["borda"]}"/>'
+             + grade(w, h, c, 28) + recorte(w, h, b_corpo)
+             + TITULO.texto(RODAPE_PT, w / 2, 66, 44, c["texto"], "middle")
+             + MONO.texto(RODAPE_EN, w / 2, 106, 26, c["texto-suave"], "middle"))
+    return svg(w, h, ALT_RODAPE, DESC_RODAPE, corpo, movimento(b_anim))
 
 
 # --------------------------------------------------------------------------
@@ -328,8 +268,8 @@ def main():
     for tema, c in TOKENS["cores"].items():
         arquivos[f"banner-desktop-{tema}.svg"] = banner_desktop(c)
         arquivos[f"banner-celular-{tema}.svg"] = banner_celular(c)
-        arquivos[f"rodape-desktop-{tema}.svg"] = rodape(c, 1280, 150, 30, 16)
-        arquivos[f"rodape-celular-{tema}.svg"] = rodape(c, 720, 250, 44, 26, empilhado=True)
+        arquivos[f"rodape-desktop-{tema}.svg"] = rodape_desktop(c)
+        arquivos[f"rodape-celular-{tema}.svg"] = rodape_celular(c)
         arquivos[f"digitando-{tema}.svg"] = digitando(c)
         arquivos[f"digitando-celular-{tema}.svg"] = digitando(c, DIGITANDO_CELULAR, 640, 28)
     for nome, conteudo in arquivos.items():

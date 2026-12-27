@@ -186,7 +186,7 @@ def _capital(c, fonte, capital, raio, k, destaque):
             f'{marca}{fonte.texto(nome, x, tam * .345, tam, c["texto"])}</g></g></g>')
 
 
-def _satelite(c, k):
+def satelite(c, k):
     d = c["destaque"]
     return (f'<g transform="rotate(-24) scale({_n(k)})"><path d="M-9 0H9" stroke="{d}" stroke-width="2"/>'
             f'<g fill="{c["superficie"]}" stroke="{d}" stroke-width="1.8">'
@@ -230,7 +230,7 @@ def globo(c, fonte, cx, cy, capitais, raio=122, k=1.0, ponto=2.6):
     orbitas = {"s1": _orbita("s1", raio * 1.82, raio * .5, -20, 14, .9),
                "s2": _orbita("s2", raio * 1.5, raio * .7, 40, 19, .95, sentido=-1)}
     linha = f'fill="none" stroke="{pri}" stroke-width="1.3" stroke-dasharray="2 7" stroke-linecap="round"'
-    sat = _satelite(c, k)
+    sat = satelite(c, k)
     sinal = "".join(f'<circle class="sinal{extra}" r="{_n(14 * k)}" fill="none" stroke="{dest}" stroke-width="1.6"/>'
                     for extra in ("", " depois"))
     corpo = [

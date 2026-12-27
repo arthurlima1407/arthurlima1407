@@ -82,7 +82,7 @@ Em `brand/gerar.py`, as constantes do topo são:
 - `CAPITAIS`: as cidades marcadas no globo do banner, com nome, longitude e latitude. A primeira fica em destaque;
 - `DIGITANDO`: as 4 frases do desktop;
 - `DIGITANDO_CELULAR`: as versões curtas do celular, com até uns 36 caracteres;
-- `RODAPE_PT` e `RODAPE_EN`: o rodapé.
+- `RODAPE_PT` e `RODAPE_EN`: o texto do rodapé.
 
 Depois de editar, rode `python brand/gerar.py` e faça o commit de `assets/banner/`.
 
@@ -90,6 +90,8 @@ O globo é desenhado pelo `brand/globo.py`. Ao trocar uma capital, acompanhe uma
 - Paris (2.4, 48.9) ou Roma (12.5, 41.9) no lugar de Londres;
 - Pretória (28.2, -25.7), Luanda (13.2, -8.8) ou Maputo (32.6, -25.9) no lugar de Nairóbi;
 - Seul (127.0, 37.6) no lugar de Tóquio.
+
+A cidade do rodapé é desenhada pelo `brand/brasilia.py`, com uma função para cada prédio. A posição e o tamanho deles ficam em `rodape_desktop` e `rodape_celular`, no `gerar.py`.
 
 Confira o resultado abrindo os SVGs no navegador. As animações só rodam quando o sistema não pede movimento reduzido. Sem animação, cada imagem mostra o estado final completo.
 
