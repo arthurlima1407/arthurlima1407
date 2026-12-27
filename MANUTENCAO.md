@@ -78,12 +78,18 @@ Se a fonte não tiver algum caractere (um emoji, por exemplo), o script para com
 
 Em `brand/gerar.py`, as constantes do topo são:
 
-- `NOME`, `CURSO`, `LINHA_PT` e `LINHA_EN`: o banner;
+- `NOME`, `CURSO`, `LINHA_PT` e `LINHA_EN`: o texto do banner;
+- `CAPITAIS`: as cidades marcadas no globo do banner, com nome, longitude e latitude. A primeira fica em destaque;
 - `DIGITANDO`: as 4 frases do desktop;
 - `DIGITANDO_CELULAR`: as versões curtas do celular, com até uns 36 caracteres;
 - `RODAPE_PT` e `RODAPE_EN`: o rodapé.
 
 Depois de editar, rode `python brand/gerar.py` e faça o commit de `assets/banner/`.
+
+O globo é desenhado pelo `brand/globo.py`. Ao trocar uma capital, acompanhe uma volta inteira (26 s) nas versões de computador e de celular, porque nomes de cidades próximas podem se encostar. Estas trocas já foram testadas (longitude, latitude):
+- Paris (2.4, 48.9) ou Roma (12.5, 41.9) no lugar de Londres;
+- Pretória (28.2, -25.7), Luanda (13.2, -8.8) ou Maputo (32.6, -25.9) no lugar de Nairóbi;
+- Seul (127.0, 37.6) no lugar de Tóquio.
 
 Confira o resultado abrindo os SVGs no navegador. As animações só rodam quando o sistema não pede movimento reduzido. Sem animação, cada imagem mostra o estado final completo.
 

@@ -22,6 +22,8 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
+from globo import globo
+
 RAIZ = Path(__file__).resolve().parent.parent
 TOKENS = json.loads((RAIZ / "brand" / "tokens.json").read_text(encoding="utf-8"))
 SAIDA = RAIZ / "assets" / "banner"
@@ -33,6 +35,16 @@ NOME = "Arthur Lima"
 CURSO = "Engenharia de Redes de Comunicação · UnB"
 LINHA_PT = "Brasília, DF · buscando estágio em redes ou desenvolvimento"
 LINHA_EN = "Network Engineering student at UnB · seeking an internship"
+# Capitais marcadas no globo do banner: (nome, longitude, latitude). A primeira fica em destaque.
+CAPITAIS = [
+    ("Brasília", -47.9, -15.8),
+    ("Washington", -77.0, 38.9),
+    ("Londres", -0.1, 51.5),
+    ("Nairóbi", 36.8, -1.3),
+    ("Nova Délhi", 77.2, 28.6),
+    ("Tóquio", 139.7, 35.7),
+    ("Camberra", 149.1, -35.3),
+]
 RODAPE_PT = "obrigado pela visita"
 RODAPE_EN = "thanks for visiting"
 DIGITANDO = [
@@ -197,53 +209,43 @@ def movimento(anim):
 ALT_BANNER = ("Arthur Lima. Engenharia de Redes de Comunicação na UnB, Brasília, DF. "
               "Buscando estágio em redes ou desenvolvimento / Network Engineering student at UnB, "
               "seeking an internship")
-DESC_BANNER = "Topologia de rede com nós ligados por enlaces e pacotes de dados percorrendo a rede."
+DESC_BANNER = ("Globo terrestre girando, com Brasília em destaque, outras capitais marcadas "
+               "e dois satélites em órbita.")
+
+
+def recorte(w, h, arte):
+    """Prende a arte por dentro da borda do cartão."""
+    return (f'<clipPath id="quadro"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="17"/></clipPath>'
+            f'<g clip-path="url(#quadro)">{arte}</g>')
 
 
 def banner_desktop(c):
     w, h = 1280, 320
-    nos = {
-        "a": (760, 92, 9), "b": (880, 58, 7), "c": (905, 172, 12), "d": (1030, 96, 9),
-        "e": (1150, 60, 7), "f": (1180, 178, 10), "g": (1050, 250, 8), "h": (840, 262, 7),
-        "i": (1225, 270, 6),
-    }
-    enl = [("a", "b"), ("a", "c"), ("b", "d"), ("c", "d"), ("d", "e"), ("d", "f"), ("e", "f"),
-           ("c", "g"), ("g", "f"), ("c", "h"), ("h", "g"), ("f", "i"), ("g", "i")]
-    rotas = [(["a", "c", "d", "f", "i"], 5.2, 0), (["h", "g", "c", "b", "d", "e"], 6.4, 1.3),
-             (["e", "f", "g", "h"], 4.6, 2.6), (["b", "a", "c", "g", "i"], 5.8, 3.4)]
-    r_corpo, r_css, r_anim = rede(nos, enl, rotas, c, prefixo="r")
+    g_corpo, g_css, g_anim = globo(c, TITULO, 985, 162, CAPITAIS)
     corpo = (f'<rect width="{w}" height="{h}" rx="18" fill="{c["fundo"]}"/>'
              f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="17.5" fill="none" stroke="{c["borda"]}"/>'
-             + grade(w, h, c) + r_corpo
+             + grade(w, h, c) + recorte(w, h, g_corpo)
              + f'<rect x="64" y="70" width="6" height="40" rx="3" fill="{c["destaque"]}"/>'
              + TITULO.texto(NOME, 86, 108, 54, c["texto"])
              + MONO.texto(CURSO, 64, 160, 22, c["primaria"])
              + TITULO.texto(LINHA_PT, 64, 210, 21, c["texto"])
              + TITULO.texto(LINHA_EN, 64, 242, 17, c["texto-suave"]))
-    return svg(w, h, ALT_BANNER, DESC_BANNER, corpo, r_css + movimento(r_anim))
+    return svg(w, h, ALT_BANNER, DESC_BANNER, corpo, g_css + movimento(g_anim))
 
 
 def banner_celular(c):
-    w, h = 720, 520
-    nos = {
-        "a": (90, 390, 8), "b": (220, 350, 10), "c": (330, 440, 7), "d": (420, 360, 12),
-        "e": (560, 410, 9), "f": (650, 340, 7), "g": (610, 470, 6), "h": (180, 470, 6),
-    }
-    enl = [("a", "b"), ("b", "d"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "f"), ("e", "g"),
-           ("d", "f"), ("a", "h"), ("h", "c")]
-    rotas = [(["a", "b", "d", "e", "g"], 4.8, 0), (["f", "d", "c", "h"], 4.2, 1.6),
-             (["h", "a", "b", "c", "d", "f"], 6, 2.8)]
-    r_corpo, r_css, r_anim = rede(nos, enl, rotas, c, escala=1.1, prefixo="r")
+    w, h = 720, 650
+    g_corpo, g_css, g_anim = globo(c, TITULO, 360, 481, CAPITAIS, raio=138, k=1.28, ponto=2.1)
     corpo = (f'<rect width="{w}" height="{h}" rx="18" fill="{c["fundo"]}"/>'
              f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="17.5" fill="none" stroke="{c["borda"]}"/>'
-             + grade(w, h, c) + r_corpo
+             + grade(w, h, c) + recorte(w, h, g_corpo)
              + f'<rect x="48" y="50" width="7" height="46" rx="3.5" fill="{c["destaque"]}"/>'
              + TITULO.texto(NOME, 72, 93, 64, c["texto"])
              + MONO.texto("Eng. de Redes de Comunicação", 48, 150, 30, c["primaria"])
              + MONO.texto("UnB · Brasília, DF", 48, 192, 30, c["primaria"])
              + TITULO.texto("Buscando estágio em redes", 48, 248, 32, c["texto"])
              + TITULO.texto("ou desenvolvimento", 48, 290, 32, c["texto"]))
-    return svg(w, h, ALT_BANNER, DESC_BANNER, corpo, r_css + movimento(r_anim))
+    return svg(w, h, ALT_BANNER, DESC_BANNER, corpo, g_css + movimento(g_anim))
 
 
 # --------------------------------------------------------------------------
